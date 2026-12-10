@@ -1,0 +1,42 @@
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 200px;
+  min-height: calc(100vh - 60px);
+  padding: 42px 16px;
+  background-color: #fff;
+  box-shadow: 5px 0 15px 6px rgba(0, 0, 0, 0.12);
+}
+
+.sidebar__user {
+  position: relative;
+  width: 96px;
+  height: 96px;
+  margin-bottom: 48px;
+}
+
+.sidebar__user-photo {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  object-fit: cover;
+  background-color: #bebebe;
+}
+
+.sidebar__settings {
+  position: absolute;
+  right: -10px;
+  bottom: -4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border: none;
+  border-radius: 50%;
+  background-color: #fff;
+  color: #536b77;
+  font-size: 18px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}

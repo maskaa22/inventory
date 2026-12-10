@@ -5,21 +5,56 @@ import "./NavigationMenu.css";
 const NavigationMenu = () => {
   return (
     <nav className="navigation-menu">
-      <NavLink to={`/${ORDERS}`} className="navigation-menu__link">
+      <NavLink
+        to={`/${ORDERS}`}
+        className={({ isActive }) =>
+          isActive
+            ? "navigation-menu__link navigation-menu__link--active"
+            : "navigation-menu__link"
+        }
+      >
         Приход
       </NavLink>
 
-      <NavLink to="/groups" className="navigation-menu__link">
+      <NavLink
+        to="/groups"
+        className={({ isActive }) =>
+          isActive
+            ? "navigation-menu__link navigation-menu__link--active"
+            : "navigation-menu__link"
+        }
+      >
         Группы
       </NavLink>
-      <NavLink to={`/${PRODUCTS}`} className="navigation-menu__link">
+      <NavLink
+        to={`/${PRODUCTS}`}
+        className={({ isActive }) =>
+          isActive
+            ? "navigation-menu__link navigation-menu__link--active"
+            : "navigation-menu__link"
+        }
+      >
         Продукти
       </NavLink>
 
-      <NavLink to="/users" className="navigation-menu__link">
+      <NavLink
+        to="/users"
+        className={({ isActive }) =>
+          isActive
+            ? "navigation-menu__link navigation-menu__link--active"
+            : "navigation-menu__link"
+        }
+      >
         Пользователи
       </NavLink>
-      <NavLink to="/settings" className="navigation-menu__link">
+      <NavLink
+        to="/settings"
+        className={({ isActive }) =>
+          isActive
+            ? "navigation-menu__link navigation-menu__link--active"
+            : "navigation-menu__link"
+        }
+      >
         Настройки
       </NavLink>
     </nav>

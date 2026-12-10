@@ -4,13 +4,19 @@ import "./Sidebar.css";
 const Sidebar = () => {
   return (
     <aside className="sidebar">
-      <div className="sidebar__logo">
-        {/* Logo */}
+      <div className="sidebar__user">
+        <img
+          className="sidebar__user-photo"
+          src="/images/user.jpg"
+          alt="User profile"
+        />
+
+        <button className="sidebar__settings" type="button">
+          ⚙
+        </button>
       </div>
 
-      <nav className="sidebar__navigation">
-        <NavigationMenu/>
-      </nav>
+      <NavigationMenu />
     </aside>
   );
 };

@@ -1,14 +1,15 @@
 import { Outlet } from "react-router-dom";
 import "./Layout.css";
 import Sidebar from "../components/Sidebar/Sidebar";
+import TopMenu from "../components/TopMenu/TopMenu";
 
 const Layout = () => {
   return (
     <div className="main-layout">
-      <header className="main-layout__header">{/* TopMenu */}</header>
+      <TopMenu />
 
       <div className="main-layout__body">
-        <Sidebar/>
+        <Sidebar />
 
         <main className="main-layout__content">
           <Outlet />
