@@ -11,3 +11,9 @@ export interface Order {
 export interface OrderWithProducts extends Order {
   products: Product[]
 }
+
+export interface OrdersState {
+  items: Order[]
+  loading: boolean
+  error: string | null
+}

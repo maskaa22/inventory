@@ -23,3 +23,9 @@ export interface Product {
   order: number
   date: string
 }
+
+export interface ProductsState {
+  items: Product[]
+  loading: boolean
+  error: string | null
+}

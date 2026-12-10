@@ -1,11 +1,28 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import heroImg from './assets/hero.png'
 import reactLogo from './assets/react.svg'
 import viteLogo from './assets/vite.svg'
 import './App.css'
+import { useDispatch, useSelector } from 'react-redux'
+import type { AppDispatch } from './redux/store'
+import { fetchOrders } from './redux/orders/operations'
+import { fetchProducts } from './redux/products/operations'
+import { selectOrders } from './redux/orders/selectors'
+import { selectProducts } from './redux/products/selectors'
 
 function App() {
-  const [count, setCount] = useState(0)
+  const dispatch = useDispatch<AppDispatch>();
+
+useEffect(() => {
+  dispatch(fetchOrders());
+  dispatch(fetchProducts());
+}, [dispatch]);
+
+const orders = useSelector(selectOrders);
+const products = useSelector(selectProducts);
+
+console.log("Orders:", orders);
+console.log("Products:", products);
 
   return (
     <>
@@ -21,13 +38,7 @@ function App() {
             Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
           </p>
         </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
+      
       </section>
 
       <div className="ticks"></div>
