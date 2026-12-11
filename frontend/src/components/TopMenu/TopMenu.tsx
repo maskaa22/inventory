@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import "./TopMenu.css";
+import { formatMonth, formatTime } from "../../utils/formatDate";
 
 const TopMenu = () => {
   const [currentDate, setCurrentDate] = useState(new Date());
@@ -12,17 +13,7 @@ const TopMenu = () => {
     return () => clearInterval(intervalId);
   }, []);
 
-  const formatMonth = (date: Date) => {
-    return date.toLocaleDateString("en-US", { month: "short" }).toUpperCase();
-  };
-
-  const formatTime = (date: Date) => {
-    return date.toLocaleTimeString("en-GB", {
-      hour: "2-digit",
-      minute: "2-digit",
-      hour12: false,
-    });
-  };
+ 
 
   return (
     <header className="top-menu">

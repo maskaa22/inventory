@@ -17,10 +17,11 @@ const App = () => {
     dispatch(fetchOrders());
     dispatch(fetchProducts());
   }, [dispatch]);
+  
   return (
     <Routes>
       <Route path="/" element={<Layout />}>
-        <Route index element={<Navigate to="/orders" replace />} />
+        {/* <Route index element={<Navigate to="/orders" replace />} /> */}
         <Route path="orders" element={<OrdersPage />} />
         <Route path="products" element={<ProductsPage />} />
       </Route>
