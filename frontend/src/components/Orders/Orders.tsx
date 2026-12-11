@@ -8,12 +8,19 @@ const Orders = () => {
 
   return (
     <section className="orders">
-      <div className="orders__header">
-        <h2 className="orders__title">Приход</h2>
-        <span className="orders__count">{orders.length}</span>
+      <div className="orders__header d-flex align-items-center gap-3">
+        <p className="orders__header-icon d-flex justify-content-center align-items-center">
+          <span className="d-flex justify-content-center align-items-center">
+            +
+          </span>
+        </p>
+        <div className="orders__header-text d-flex align-items-center">
+          <h2 className="orders__title">Приходы /</h2>
+          <span className="orders__count">{orders.length}</span>
+        </div>
       </div>
 
-      <ul className="orders__list">
+      <ul className="orders__list d-flex flex-column gap-3">
         {orders.map((order) => (
           <Order key={order.id} {...order} />
         ))}

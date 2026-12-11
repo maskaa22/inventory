@@ -2,20 +2,21 @@ export const formatDate = (date: string) => {
   const parsedDate = new Date(date);
 
   return {
-    short: parsedDate.toLocaleDateString("en-US", {
+    short: `${parsedDate.toLocaleDateString("en-GB", {
       day: "2-digit",
-      month: "2-digit",
-    }),
-    full: parsedDate.toLocaleDateString("en-US", {
+    })} / ${parsedDate.toLocaleDateString("en-US", {
+      month: "2-digit"
+    })}`,
+    full: `${parsedDate.toLocaleDateString("en-GB", {
       day: "2-digit",
-      month: "2-digit",
-      year: "numeric",
-    }),
+    })} / ${parsedDate.toLocaleDateString("en-US", {
+      month: "short",
+    })} / ${parsedDate.getFullYear()}`,
   };
 };
 
 export const formatMonth = (date: Date) => {
-  return date.toLocaleDateString("en-US", { month: "short" }).toUpperCase();
+  return date.toLocaleDateString("en-GB", { month: "short" }).toUpperCase();
 };
 
 export const formatTime = (date: Date) => {

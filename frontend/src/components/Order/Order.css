@@ -1,0 +1,36 @@
+.order {
+  margin-bottom: 0;
+  color: #546d79;
+}
+
+.order__title {
+  font-size: 18px;
+  text-decoration: underline;
+}
+
+.order__products-icon {
+  border: 1px solid gray;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+}
+.order__products-count {
+  font-size: 18px;
+}
+.order__products-text,
+.order__date-short,
+.order__total-usd {
+  font-size: 14px;
+}
+
+.order__delete-button {
+  width: 32px;
+  height: 32px;
+  border: none;
+  background-color: transparent;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.order__delete-button:hover {
+}
