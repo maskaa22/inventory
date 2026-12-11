@@ -1,4 +1,4 @@
-export const formatDate = (date: string) => {
+export const formatDate = (date: string, numericMonth = false) => {
   const parsedDate = new Date(date);
 
   return {
@@ -10,7 +10,7 @@ export const formatDate = (date: string) => {
     full: `${parsedDate.toLocaleDateString("en-GB", {
       day: "2-digit",
     })} / ${parsedDate.toLocaleDateString("en-US", {
-      month: "short",
+      month: numericMonth ? "2-digit" : "short",
     })} / ${parsedDate.getFullYear()}`,
   };
 };

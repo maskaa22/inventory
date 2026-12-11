@@ -22,7 +22,9 @@ const Orders = () => {
 
       <ul className="orders__list d-flex flex-column gap-3">
         {orders.map((order) => (
-          <Order key={order.id} {...order} />
+          <li key={order.id}>
+            <Order key={order.id} {...order} />
+          </li>
         ))}
       </ul>
     </section>

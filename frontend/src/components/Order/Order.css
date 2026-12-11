@@ -1,11 +1,7 @@
-.order {
-  margin-bottom: 0;
-  color: #546d79;
-}
-
 .order__title {
   font-size: 18px;
   text-decoration: underline;
+  color: #546e7a;
 }
 
 .order__products-icon {
@@ -13,16 +9,22 @@
   border-radius: 50%;
   width: 36px;
   height: 36px;
+  color: #546e7a;
 }
 .order__products-count {
   font-size: 18px;
+  color: #546e7a;
 }
 .order__products-text,
 .order__date-short,
 .order__total-usd {
   font-size: 14px;
+  color: #546e7a;
 }
-
+.order__date-full,
+.order__total-uah {
+  color: #546e7a;
+}
 .order__delete-button {
   width: 32px;
   height: 32px;
@@ -30,6 +32,12 @@
   background-color: transparent;
   font-size: 15px;
   cursor: pointer;
+  color: #546e7a;
+}
+.order__products p,
+.order__date p,
+.order__total p {
+  line-height: 1.1;
 }
 
 .order__delete-button:hover {

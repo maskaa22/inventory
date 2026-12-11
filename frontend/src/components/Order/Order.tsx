@@ -19,39 +19,37 @@ const Order = ({ title, date, products }: OrderWithProducts) => {
   );
 
   return (
-    <li className="order">
-      <Card>
-        <h3 className="order__title">{title}</h3>
+    <Card>
+      <h3 className="order__title">{title}</h3>
 
-        <div className="d-flex justify-content-center align-items-center gap-2">
-          <span className="order__products-icon d-flex justify-content-center align-items-center">
-            ◆
-          </span>
-          <div>
-            <p className="order__products-count">{products.length}</p>
-            <p className="order__products-text">Продукта</p>
-          </div>
-        </div>
-
-        <div className="d-flex justify-content-center align-items-center flex-column">
-          <p className="order__date-short">{dates.short}</p>
-          <p className="order__date-full">{dates.full}</p>
-        </div>
-
-        <div className="d-flex justify-content-center align-items-center flex-column">
-          <p className="order__total-usd">{totalUSD} USD</p>
-          <p className="order__total-uah">{totalUAH} UAH</p>
-        </div>
-
-        <button
-          type="button"
-          className="order__delete-button d-flex justify-content-center align-items-center"
-          aria-label="Удалить"
-        >
+      <div className="order__products d-flex justify-content-center align-items-center gap-2">
+        <span className="order__products-icon d-flex justify-content-center align-items-center">
           ◆
-        </button>
-      </Card>
-    </li>
+        </span>
+        <div>
+          <p className="order__products-count">{products.length}</p>
+          <p className="order__products-text">Продукта</p>
+        </div>
+      </div>
+
+      <div className="order__date d-flex justify-content-center align-items-center flex-column">
+        <p className="order__date-short">{dates.short}</p>
+        <p className="order__date-full">{dates.full}</p>
+      </div>
+
+      <div className="order__total d-flex justify-content-center align-items-center flex-column">
+        <p className="order__total-usd">{totalUSD} USD</p>
+        <p className="order__total-uah">{totalUAH} UAH</p>
+      </div>
+
+      <button
+        type="button"
+        className="order__delete-button d-flex justify-content-center align-items-center"
+        aria-label="Удалить"
+      >
+        ◆
+      </button>
+    </Card>
   );
 };
 
