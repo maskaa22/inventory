@@ -1,0 +1,57 @@
+.top-menu {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  width: 100%;
+  min-height: 60px;
+  background-color: #fff;
+  box-shadow: 5px 0 20px 6px rgba(0, 0, 0, 0.12);
+  z-index: 1;
+  position: relative;
+}
+
+.top-menu__logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.top-menu__logo-icon {
+  color: #8bc34a;
+}
+
+.top-menu__logo-text {
+  font-size: 14px;
+  font-weight: 700;
+  color: #7cb342;
+}
+
+.top-menu__search {
+  flex: 1;
+  max-width: 300px;
+  margin: 0 40px;
+}
+
+.top-menu__search-input {
+  width: 100%;
+  padding: 2px 12px;
+  border-radius: 4px;
+  border: none;
+  outline: none;
+  font-size: 14px;
+  background-color: #eff3f5;
+}
+.top-menu__search-input::placeholder {
+  color: black;
+  font-weight: 500;
+}
+
+.top-menu__sessions {
+  margin-left: 24px;
+}
+.top-menu__date {
+  font-size: 14px;
+}
+.top-menu__clock-icon {
+  color: #8bc34a;
+}

@@ -1,0 +1,52 @@
+.product__image img {
+  width: 60px;
+  height: 40px;
+  object-fit: contain;
+  background-color: #c9c7c7;
+}
+
+.product__title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #546e7a;
+}
+
+.product__type {
+  font-size: 14px;
+  color: #777;
+  color: #546e7a;
+}
+
+.product__price {
+  min-width: 120px;
+  color: #546e7a;
+}
+.product__total-usd {
+  font-size: 14px;
+}
+
+.product__guarantee-dates {
+  color: #546e7a;
+}
+.product__guarantee-dates span {
+  font-size: 14px;
+}
+
+.product__order {
+  min-width: 100px;
+  text-align: right;
+  color: #546e7a;
+}
+.product__delete-button {
+  width: 32px;
+  height: 32px;
+  border: none;
+  background-color: transparent;
+  font-size: 15px;
+  cursor: pointer;
+  color: #546e7a;
+}
+.product__guarantee-dates p,
+.product__price p {
+  line-height: 1.1;
+}

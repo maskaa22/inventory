@@ -1,0 +1,23 @@
+.orders__header {
+  margin-bottom: 40px;
+}
+.orders__header-text {
+  font-weight: 600;
+  font-size: 20px;
+  letter-spacing: 1px;
+  color: #2c3c44;
+}
+
+.orders__header-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50px;
+  background-color: #729f4b;
+}
+.orders__header-icon span {
+  width: 28px;
+  height: 28px;
+  border-radius: 50px;
+  background-color: #8bc34a;
+  color: white;
+}
