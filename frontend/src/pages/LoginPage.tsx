@@ -3,18 +3,25 @@ import { useDispatch, useSelector } from "react-redux";
 import type { SubmitEvent } from "react";
 import type { AppDispatch, RootState } from "../redux/store";
 import { login } from "../redux/auth/operations";
+import { useNavigate } from "react-router-dom";
 
 const LoginPage = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
   const dispatch = useDispatch<AppDispatch>();
-  const { loading, error } = useSelector((state: RootState) => state.auth);
+  const navigate = useNavigate();
+
+  const { user, loading, error } = useSelector(
+    (state: RootState) => state.auth,
+  );
+
+  console.log("Auth user:", user);
 
   const handleSubmit = (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
 
-    dispatch(login({ email, password }));
+    dispatch(login({ email, password })).then(() => navigate("/orders"));
   };
 
   return (

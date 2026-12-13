@@ -10,11 +10,13 @@ import { Navigate, Route, Routes } from "react-router-dom";
 import OrdersPage from "./pages/OrdersPage";
 import ProductsPage from "./pages/ProductsPage";
 import LoginPage from "./pages/LoginPage";
+import { getMe } from "./redux/auth/operations";
 
 const App = () => {
   const dispatch = useDispatch<AppDispatch>();
 
   useEffect(() => {
+    dispatch(getMe());
     dispatch(fetchOrders());
     dispatch(fetchProducts());
   }, [dispatch]);

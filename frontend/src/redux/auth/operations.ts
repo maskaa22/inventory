@@ -13,3 +13,12 @@ export const login = createAsyncThunk(
     return data.user;
   },
 );
+
+export const getMe = createAsyncThunk(
+  "auth/getMe",
+  async () => {
+    const { data } = await api.get<LoginResponse>("/api/auth/me");
+
+    return data.user;
+  },
+);
