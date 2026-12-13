@@ -2,6 +2,7 @@ import { pool } from "../config/db.js";
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
 import type { RegisterUser, User } from "../types/user.js";
+import type { RefreshToken } from "../types/token.js";
 
 const ACCESS_SECRET = process.env.JWT_ACCESS_SECRET;
 const REFRESH_SECRET = process.env.JWT_REFRESH_SECRET;
@@ -51,7 +52,12 @@ export const saveRefreshToken = async (
 export const verifyAccessToken = (token: string) => {
   return jwt.verify(token, ACCESS_SECRET) as jwt.JwtPayload & {
     userId: number;
-  };;
+  };
+};
+export const verifyRefreshToken = (token: string) => {
+  return jwt.verify(token, REFRESH_SECRET) as jwt.JwtPayload & {
+    userId: number;
+  };
 };
 
 export const getUserByEmail = async (email: string) => {
@@ -84,4 +90,13 @@ export const deleteRefreshToken = async (refreshToken: string) => {
   await pool.query("DELETE FROM refresh_tokens WHERE token = ?", [
     refreshToken,
   ]);
+};
+
+export const getRefreshToken = async (refreshToken: string) => {
+  const [tokens] = await pool.query<RefreshToken[]>(
+    "SELECT * FROM refresh_tokens WHERE token = ?",
+    [refreshToken],
+  );
+
+  return tokens[0] || null;
 };

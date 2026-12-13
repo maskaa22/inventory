@@ -8,6 +8,7 @@ import {
   getMe,
   login,
   logout,
+  refresh,
   register,
 } from "../controllers/auth-controller.js";
 
@@ -20,5 +21,7 @@ router.post("/login", isUserExists, login);
 router.get("/me", isAuthenticated, getMe);
 
 router.post("/logout", logout);
+
+router.post("/refresh", refresh);
 
 export default router;
