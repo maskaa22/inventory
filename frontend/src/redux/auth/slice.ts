@@ -1,7 +1,6 @@
 import { createSlice } from "@reduxjs/toolkit";
-import { getMe, login, register } from "./operations";
+import { getMe, login, logout, register } from "./operations";
 import { initialAuthState } from "../../types/auth";
-
 
 const authSlice = createSlice({
   name: "auth",
@@ -50,6 +49,18 @@ const authSlice = createSlice({
       .addCase(register.rejected, (state, action) => {
         state.loading = false;
         state.error = action.error.message || "Registration failed";
+      })
+      .addCase(logout.pending, (state) => {
+        state.loading = true;
+        state.error = null;
+      })
+      .addCase(logout.fulfilled, (state) => {
+        state.loading = false;
+        state.user = null;
+      })
+      .addCase(logout.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.error.message || "Logout failed";
       });
   },
 });

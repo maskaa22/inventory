@@ -32,3 +32,8 @@ export const getMe = createAsyncThunk("auth/getMe", async () => {
 
   return data.user;
 });
+
+export const logout = createAsyncThunk("auth/logout", async () => {
+  const { data } = await api.post("/api/auth/logout");
+  return data;
+});

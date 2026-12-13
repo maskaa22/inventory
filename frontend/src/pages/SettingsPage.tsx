@@ -1,16 +1,23 @@
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import "./Styles.css";
-import type { AppDispatch } from "../redux/store";
+import type { AppDispatch, RootState } from "../redux/store";
 import { useNavigate } from "react-router-dom";
 import { clearAuth } from "../redux/auth/slice";
+import { logout } from "../redux/auth/operations";
 
 const SettingsPage = () => {
   const dispatch = useDispatch<AppDispatch>();
   const navigate = useNavigate();
 
-  const handleLogout = () => {
-    dispatch(clearAuth());
-    navigate("/login", { replace: true });
+  const { loading } = useSelector((state: RootState) => state.auth);
+
+  const handleLogout = async () => {
+    try {
+      await dispatch(logout()).unwrap();
+      navigate("/login", { replace: true });
+    } catch (error) {
+      console.error("Logout failed:", error);
+    }
   };
 
   return (
@@ -35,8 +42,9 @@ const SettingsPage = () => {
             className="btn text-white"
             style={{ backgroundColor: "#7cb342", borderColor: "#7cb342" }}
             onClick={handleLogout}
+            disabled={loading}
           >
-            Log out
+            {loading ? "Logging out..." : "Log out"}
           </button>
         </div>
       </div>
