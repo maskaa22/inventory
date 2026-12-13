@@ -7,7 +7,7 @@ const Orders = () => {
   const orders = useSelector(selectOrdersWithProducts);
 
   return (
-    <section className="orders">
+    <section className="orders container">
       <div className="orders__header d-flex align-items-center gap-3">
         <p className="orders__header-icon d-flex justify-content-center align-items-center">
           <span className="d-flex justify-content-center align-items-center">

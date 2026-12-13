@@ -1,0 +1,36 @@
+.login-page__logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.login-page__logo-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  background-color: #7cb342;
+  border-radius: 8px;
+}
+
+.login-page__logo-icon img {
+  width: 24px;
+  height: 24px;
+}
+
+.login-page__logo-text {
+  font-size: 14px;
+  font-weight: 700;
+  color: #7cb342;
+}
+
+.settings-card__title {
+  font-weight: 600;
+  font-size: 20px;
+  letter-spacing: 1px;
+  color: #2c3c44;
+  margin-bottom: 40px;
+}
