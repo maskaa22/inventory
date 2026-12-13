@@ -13,16 +13,14 @@ const LoginPage = () => {
   const dispatch = useDispatch<AppDispatch>();
   const navigate = useNavigate();
 
-  const { user, loading, error } = useSelector(
-    (state: RootState) => state.auth,
-  );
-
-  console.log("Auth user:", user);
+  const { loading, error } = useSelector((state: RootState) => state.auth);
 
   const handleSubmit = (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
 
-    dispatch(login({ email, password })).then(() => navigate("/orders"));
+    dispatch(login({ email, password }))
+      .unwrap()
+      .then(() => navigate("/orders"));
   };
 
   return (
