@@ -6,12 +6,13 @@ import type { AppDispatch } from "./redux/store";
 import { fetchOrders } from "./redux/orders/operations";
 import { fetchProducts } from "./redux/products/operations";
 import Layout from "./layout/Layout";
-import { Navigate, Route, Routes } from "react-router-dom";
+import { Route, Routes } from "react-router-dom";
 import OrdersPage from "./pages/OrdersPage";
 import ProductsPage from "./pages/ProductsPage";
 import LoginPage from "./pages/LoginPage";
 import { getMe } from "./redux/auth/operations";
 import PrivateRoute from "./components/PrivateRoute";
+import PublicRoute from "./components/PublicRoute";
 
 const App = () => {
   const dispatch = useDispatch<AppDispatch>();
@@ -24,7 +25,9 @@ const App = () => {
 
   return (
     <Routes>
-      <Route path="/login" element={<LoginPage />} />
+      <Route element={<PublicRoute />}>
+        <Route path="/login" element={<LoginPage />} />
+      </Route>
 
       <Route element={<PrivateRoute />}>
         <Route path="/" element={<Layout />}>
