@@ -79,3 +79,9 @@ export const getPublicUser = (user: User) => {
     role: user.role,
   };
 };
+
+export const deleteRefreshToken = async (refreshToken: string) => {
+  await pool.query("DELETE FROM refresh_tokens WHERE token = ?", [
+    refreshToken,
+  ]);
+};

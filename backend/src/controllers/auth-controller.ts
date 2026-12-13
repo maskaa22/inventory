@@ -1,6 +1,7 @@
 import type { Request, Response, NextFunction } from "express";
 import {
   comparePassword,
+  deleteRefreshToken,
   generateTokenPair,
   getPublicUser,
   registerUser,
@@ -91,6 +92,38 @@ export const getMe = async (
 
     return res.status(200).json({
       user: userToReturn,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const logout = async (
+  req: Request,
+  res: Response,
+  next: NextFunction,
+) => {
+  try {
+    const refreshToken = req.cookies.refreshToken;
+
+    if (refreshToken) {
+      await deleteRefreshToken(refreshToken);
+    }
+
+    res.clearCookie("accessToken", {
+      httpOnly: true,
+      secure: false,
+      sameSite: "lax",
+    });
+
+    res.clearCookie("refreshToken", {
+      httpOnly: true,
+      secure: false,
+      sameSite: "lax",
+    });
+
+    return res.status(200).json({
+      message: "Logged out successfully",
     });
   } catch (error) {
     next(error);
