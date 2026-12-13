@@ -9,6 +9,7 @@ import Layout from "./layout/Layout";
 import { Navigate, Route, Routes } from "react-router-dom";
 import OrdersPage from "./pages/OrdersPage";
 import ProductsPage from "./pages/ProductsPage";
+import LoginPage from "./pages/LoginPage";
 
 const App = () => {
   const dispatch = useDispatch<AppDispatch>();
@@ -20,6 +21,8 @@ const App = () => {
   
   return (
     <Routes>
+      <Route path="/login" element={<LoginPage />} />
+
       <Route path="/" element={<Layout />}>
         {/* <Route index element={<Navigate to="/orders" replace />} /> */}
         <Route path="orders" element={<OrdersPage />} />

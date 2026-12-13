@@ -15,3 +15,4 @@ export const initialProductsState: ProductsState = {
 
 export const ORDERS = "orders"
 export const PRODUCTS = "products";
+export const AUTH = "auth";

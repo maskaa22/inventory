@@ -1,12 +1,14 @@
 import { configureStore } from "@reduxjs/toolkit";
 import ordersReducer from "./orders/slice";
 import productsReducer from "./products/slice";
-import { ORDERS, PRODUCTS } from "../constants";
+import authReducer from "./auth/slice";
+import { AUTH, ORDERS, PRODUCTS } from "../constants";
 
 export const store = configureStore({
   reducer: {
     [ORDERS]: ordersReducer,
     [PRODUCTS]: productsReducer,
+    [AUTH]: authReducer,
   },
 });
 
