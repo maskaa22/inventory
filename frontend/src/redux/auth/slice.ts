@@ -2,10 +2,18 @@ import { createSlice } from "@reduxjs/toolkit";
 import { getMe, login, register } from "./operations";
 import { initialAuthState } from "../../types/auth";
 
+
 const authSlice = createSlice({
   name: "auth",
   initialState: initialAuthState,
-  reducers: {},
+  reducers: {
+    clearAuth: (state) => {
+      state.user = null;
+      state.error = null;
+      state.loading = false;
+      state.isAuthChecking = false;
+    },
+  },
   extraReducers: (builder) => {
     builder
       .addCase(login.pending, (state) => {
@@ -47,3 +55,4 @@ const authSlice = createSlice({
 });
 
 export default authSlice.reducer;
+export const { clearAuth } = authSlice.actions;

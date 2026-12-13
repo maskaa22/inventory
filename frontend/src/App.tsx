@@ -14,6 +14,7 @@ import { getMe } from "./redux/auth/operations";
 import PrivateRoute from "./components/PrivateRoute";
 import PublicRoute from "./components/PublicRoute";
 import RegisterPage from "./pages/RegisterPage";
+import SettingsPage from "./pages/SettingsPage";
 
 const App = () => {
   const dispatch = useDispatch<AppDispatch>();
@@ -35,6 +36,7 @@ const App = () => {
         <Route path="/" element={<Layout />}>
           <Route path="orders" element={<OrdersPage />} />
           <Route path="products" element={<ProductsPage />} />
+          <Route path="settings" element={<SettingsPage />} />
         </Route>
       </Route>
     </Routes>

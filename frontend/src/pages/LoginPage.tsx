@@ -4,7 +4,7 @@ import type { SubmitEvent } from "react";
 import type { AppDispatch, RootState } from "../redux/store";
 import { login } from "../redux/auth/operations";
 import { useNavigate } from "react-router-dom";
-import "./AuthPages.css";
+import "./Styles.css";
 
 const LoginPage = () => {
   const [email, setEmail] = useState("");

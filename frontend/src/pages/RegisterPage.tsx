@@ -3,7 +3,7 @@ import { useDispatch, useSelector } from "react-redux";
 import type { AppDispatch, RootState } from "../redux/store";
 import { register } from "../redux/auth/operations";
 import { useNavigate } from "react-router-dom";
-import "./AuthPages.css";
+import "./Styles.css";
 
 const RegisterPage = () => {
   const dispatch = useDispatch<AppDispatch>();

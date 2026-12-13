@@ -7,7 +7,7 @@ const Products = () => {
   const products = useSelector(selectProducts);
 
   return (
-    <section className="products">
+    <section className="products container">
       <div className="products__header d-flex align-items-center">
         <h2 className="products__title">Продукты / </h2>
         <span className="products__count">{products.length}</span>

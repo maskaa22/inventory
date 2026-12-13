@@ -26,3 +26,11 @@
   font-weight: 700;
   color: #7cb342;
 }
+
+.settings-card__title {
+  font-weight: 600;
+  font-size: 20px;
+  letter-spacing: 1px;
+  color: #2c3c44;
+  margin-bottom: 40px;
+}
