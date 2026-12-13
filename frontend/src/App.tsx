@@ -13,6 +13,7 @@ import LoginPage from "./pages/LoginPage";
 import { getMe } from "./redux/auth/operations";
 import PrivateRoute from "./components/PrivateRoute";
 import PublicRoute from "./components/PublicRoute";
+import RegisterPage from "./pages/RegisterPage";
 
 const App = () => {
   const dispatch = useDispatch<AppDispatch>();
@@ -27,6 +28,7 @@ const App = () => {
     <Routes>
       <Route element={<PublicRoute />}>
         <Route path="/login" element={<LoginPage />} />
+        <Route path="/register" element={<RegisterPage />} />
       </Route>
 
       <Route element={<PrivateRoute />}>
