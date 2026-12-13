@@ -2,6 +2,7 @@ import type { Request, Response, NextFunction } from "express";
 import {
   comparePassword,
   generateTokenPair,
+  getPublicUser,
   registerUser,
   saveRefreshToken,
 } from "../services/auth-service.js";
@@ -13,9 +14,7 @@ export const register = async (
   next: NextFunction,
 ) => {
   try {
-    const name = req.body.name;
-    const email = req.body.email;
-    const password = req.body.password;
+    const { name, email, password } = req.body;
 
     if (!name || !email || !password) {
       return res.status(400).json({
@@ -52,12 +51,7 @@ export const login = async (
       });
     }
 
-    const userToReturn = {
-      id: user.id,
-      name: user.name,
-      email: user.email,
-      role: user.role,
-    };
+    const userToReturn = getPublicUser(user);
 
     const { accessToken, refreshToken } = generateTokenPair(user.id);
 
@@ -76,6 +70,24 @@ export const login = async (
       sameSite: "lax",
       maxAge: 7 * 24 * 60 * 60 * 1000,
     });
+
+    return res.status(200).json({
+      user: userToReturn,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const getMe = async (
+  req: Request,
+  res: Response,
+  next: NextFunction,
+) => {
+  try {
+    const user: User = res.locals.user;
+
+    const userToReturn = getPublicUser(user);
 
     return res.status(200).json({
       user: userToReturn,

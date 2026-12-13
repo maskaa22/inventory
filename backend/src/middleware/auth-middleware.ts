@@ -1,6 +1,8 @@
 import type { Request, Response, NextFunction } from "express";
 import { pool } from "../config/db.js";
-import type { User, UserId } from "../types/user.js";
+
+import type { UserId } from "../types/user.js";
+import { getUserByEmail, getUserById, verifyAccessToken } from "../services/auth-service.js";
 
 const getEmail = (req: Request, res: Response): string | null => {
   const { email } = req.body;
@@ -57,21 +59,52 @@ export const isUserExists = async (
       return;
     }
 
-    const [users] = await pool.query<User[]>(
-      "SELECT * FROM users WHERE email = ?",
-      [email],
-    );
+    const user = await getUserByEmail(email);
 
-    if (users.length === 0) {
+    if (!user) {
       return res.status(401).json({
         message: "Invalid email or password",
       });
     }
 
-    res.locals.user = users[0];
+    res.locals.user = user;
 
     next();
   } catch (error) {
     next(error);
+  }
+};
+
+export const isAuthenticated = async (
+  req: Request,
+  res: Response,
+  next: NextFunction,
+) => {
+  try {
+    const accessToken = req.cookies.accessToken;
+
+    if (!accessToken) {
+      return res.status(401).json({
+        message: "Unauthorized",
+      });
+    }
+
+    const decoded = verifyAccessToken(accessToken);
+
+    const user = await getUserById(decoded.userId);
+
+    if (!user) {
+      return res.status(401).json({
+        message: "User not found",
+      });
+    }
+
+    res.locals.user = user;
+
+    next();
+  } catch (error) {
+    return res.status(401).json({
+      message: "Invalid or expired access token",
+    });
   }
 };
