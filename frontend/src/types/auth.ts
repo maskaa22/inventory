@@ -18,10 +18,12 @@ export interface AuthState {
   user: AuthUser | null;
   loading: boolean;
   error: string | null;
+  isAuthChecking: boolean;
 }
 
 export const initialAuthState: AuthState = {
   user: null,
   loading: false,
   error: null,
+  isAuthChecking: true,
 };

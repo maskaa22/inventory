@@ -21,16 +21,16 @@ const authSlice = createSlice({
         state.error = action.error.message || "Login failed";
       })
       .addCase(getMe.pending, (state) => {
-        state.loading = true;
         state.error = null;
+        state.isAuthChecking = true;
       })
       .addCase(getMe.fulfilled, (state, action) => {
-        state.loading = false;
+        state.isAuthChecking = false;
         state.user = action.payload;
       })
       .addCase(getMe.rejected, (state) => {
-        state.loading = false;
         state.user = null;
+        state.isAuthChecking = false;
       });
   },
 });

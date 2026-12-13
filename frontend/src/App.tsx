@@ -11,6 +11,7 @@ import OrdersPage from "./pages/OrdersPage";
 import ProductsPage from "./pages/ProductsPage";
 import LoginPage from "./pages/LoginPage";
 import { getMe } from "./redux/auth/operations";
+import PrivateRoute from "./components/PrivateRoute";
 
 const App = () => {
   const dispatch = useDispatch<AppDispatch>();
@@ -20,15 +21,16 @@ const App = () => {
     dispatch(fetchOrders());
     dispatch(fetchProducts());
   }, [dispatch]);
-  
+
   return (
     <Routes>
       <Route path="/login" element={<LoginPage />} />
 
-      <Route path="/" element={<Layout />}>
-        {/* <Route index element={<Navigate to="/orders" replace />} /> */}
-        <Route path="orders" element={<OrdersPage />} />
-        <Route path="products" element={<ProductsPage />} />
+      <Route element={<PrivateRoute />}>
+        <Route path="/" element={<Layout />}>
+          <Route path="orders" element={<OrdersPage />} />
+          <Route path="products" element={<ProductsPage />} />
+        </Route>
       </Route>
     </Routes>
   );
