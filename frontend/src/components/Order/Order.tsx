@@ -22,7 +22,7 @@ const Order = ({
 
       <div className="order__products d-flex justify-content-center align-items-center gap-2">
         <span className="order__products-icon d-flex justify-content-center align-items-center">
-          ◆
+          <img src="/menu.svg" alt="Inventory" />
         </span>
         <div>
           <p className="order__products-count">{productsCount}</p>
@@ -45,7 +45,7 @@ const Order = ({
         className="order__delete-button d-flex justify-content-center align-items-center"
         aria-label="Удалить"
       >
-        ◆
+        <img src="/delete.svg" alt="Inventory" />
       </button>
     </Card>
   );
