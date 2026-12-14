@@ -5,14 +5,24 @@ export const initialOrdersState: OrdersState = {
   items: [],
   loading: false,
   error: null,
+  isLoaded: false,
 };
 
 export const initialProductsState: ProductsState = {
   items: [],
   loading: false,
   error: null,
-}
+  isLoaded: false,
+  loadedType: null,
+};
 
-export const ORDERS = "orders"
+export const ORDERS = "orders";
 export const PRODUCTS = "products";
 export const AUTH = "auth";
+
+export const excludedUrls = [
+  "/api/auth/login",
+  "/api/auth/register",
+  "/api/auth/refresh",
+  "/api/auth/me",
+];

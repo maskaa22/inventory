@@ -1,5 +1,6 @@
 import axios, { type CreateAxiosDefaults } from "axios";
 import { handleSessionExpired } from "./auth-session";
+import { excludedUrls } from "../constants";
 
 export const apiConfig: CreateAxiosDefaults = {
   baseURL: "/",
@@ -20,9 +21,7 @@ api.interceptors.response.use(
     if (
       error.response?.status === 401 &&
       !originalRequest._retry &&
-      originalRequest.url !== "/api/auth/login" &&
-      originalRequest.url !== "/api/auth/register" &&
-      originalRequest.url !== "/api/auth/refresh"
+      !excludedUrls.includes(originalRequest.url)
     ) {
       originalRequest._retry = true;
 

@@ -8,9 +8,9 @@ export const fetchOrders = createAsyncThunk(
   `${ORDERS}/fetchOrders`,
   async (_, { rejectWithValue }) => {
     try {
-      const { data } = await api.get<{ orders: Order[] }>("/db.json");
+      const { data } = await api.get<Order[]>(`/api/${ORDERS}`);
 
-      return data.orders;
+      return data;
     } catch (error) {
       if (axios.isAxiosError(error)) {
         return rejectWithValue(error.message);

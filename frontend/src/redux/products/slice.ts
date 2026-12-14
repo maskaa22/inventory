@@ -15,6 +15,8 @@ const productsSlice = createSlice({
       .addCase(fetchProducts.fulfilled, (state, action) => {
         state.loading = false;
         state.items = action.payload;
+        state.isLoaded = true;
+        state.loadedType = action.meta.arg;
       })
       .addCase(fetchProducts.rejected, (state, action) => {
         state.loading = false;

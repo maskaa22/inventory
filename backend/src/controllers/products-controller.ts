@@ -13,7 +13,12 @@ export const getAllProducts = async (
   next: NextFunction,
 ) => {
   try {
-    const [products] = await pool.query<ProductRow[]>(`
+    const { type } = req.query;
+
+    const selectedType = typeof type === "string" && type ? type : null;
+
+    const [products] = await pool.query<ProductRow[]>(
+      `
       SELECT
           products.*,
           product_prices.id AS price_id,
@@ -23,42 +28,48 @@ export const getAllProducts = async (
         FROM products
         LEFT JOIN product_prices
           ON products.id = product_prices.product_id
-    `);
+        WHERE (? IS NULL OR products.type = ?)
+    `,
+      [selectedType, selectedType],
+    );
 
-    const formattedProducts = products.reduce<ProductWithPrice[]>((acc, row) => {
-      let product = acc.find((item) => item.id === row.id);
+    const formattedProducts = products.reduce<ProductWithPrice[]>(
+      (acc, row) => {
+        let product = acc.find((item) => item.id === row.id);
 
-      if (!product) {
-        product = {
-          id: row.id,
-          serial_number: row.serial_number,
-          is_new: row.is_new,
-          photo: row.photo,
-          title: row.title,
-          type: row.type,
-          specification: row.specification,
-          guarantee_start: row.guarantee_start,
-          guarantee_end: row.guarantee_end,
-          order_id: row.order_id,
-          date: row.date,
-          price: [],
-        };
+        if (!product) {
+          product = {
+            id: row.id,
+            serial_number: row.serial_number,
+            is_new: row.is_new,
+            photo: row.photo,
+            title: row.title,
+            type: row.type,
+            specification: row.specification,
+            guarantee_start: row.guarantee_start,
+            guarantee_end: row.guarantee_end,
+            order_id: row.order_id,
+            date: row.date,
+            price: [],
+          };
 
-        acc.push(product);
-      }
+          acc.push(product);
+        }
 
-      if (row.price_id !== null) {
-        const price: ProductPrice = {
-          value: Number(row.value),
-          symbol: row.symbol,
-          isDefault: Boolean(row.isDefault),
-        };
+        if (row.price_id !== null) {
+          const price: ProductPrice = {
+            value: Number(row.value),
+            symbol: row.symbol,
+            isDefault: Boolean(row.isDefault),
+          };
 
-        product.price.push(price);
-      }
+          product.price.push(price);
+        }
 
-      return acc;
-    }, []);
+        return acc;
+      },
+      [],
+    );
 
     res.status(200).json(formattedProducts);
   } catch (error) {

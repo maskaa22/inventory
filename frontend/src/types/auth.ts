@@ -25,7 +25,7 @@ export const initialAuthState: AuthState = {
   user: null,
   loading: false,
   error: null,
-  isAuthChecking: false,
+  isAuthChecking: true,
 };
 
 export interface RegisterCredentials {
