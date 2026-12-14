@@ -1,16 +1,18 @@
 export interface ProductPrice {
   value: number;
-  symbol: string;
+  symbol: "USD" | "UAH";
   isDefault: number;
 }
+export type ProductStatus = "available" | "in_repair";
 
 export interface Product {
   id: number;
   serialNumber: number;
+  status: ProductStatus;
   isNew: number;
   photo: string;
   title: string;
-  type: string;
+  type?: string;
   specification: string;
   guarantee_start: string;
   guarantee_end: string;
@@ -25,4 +27,11 @@ export interface ProductsState {
   error: string | null;
   isLoaded: boolean;
   loadedType: string | null;
+}
+
+export interface OrderProduct {
+  title: string;
+  photo: string;
+  serial_number: number;
+  status: ProductStatus;
 }

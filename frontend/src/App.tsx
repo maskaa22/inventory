@@ -21,6 +21,7 @@ const App = () => {
       <Route element={<PrivateRoute />}>
         <Route path="/" element={<Layout />}>
           <Route path="orders" element={<OrdersPage />} />
+          <Route path="orders/:orderId" element={<OrdersPage />} />
           <Route path="products" element={<ProductsPage />} />
           <Route path="settings" element={<SettingsPage />} />
         </Route>

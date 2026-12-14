@@ -21,3 +21,35 @@
   background-color: #8bc34a;
   color: white;
 }
+
+.orders__content {
+  display: flex;
+  gap: 20px;
+}
+
+.orders__list {
+  flex: 1 1 100%;
+  min-width: 0;
+  transition: flex-basis 0.3s ease;
+}
+
+.orders__content--selected .orders__list {
+  flex-basis: 50%;
+}
+
+.orders__details {
+  flex: 0 0 50%;
+  min-width: 0;
+  animation: details-appear 0.3s ease;
+}
+
+@keyframes details-appear {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}

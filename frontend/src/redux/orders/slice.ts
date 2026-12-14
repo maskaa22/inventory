@@ -1,6 +1,6 @@
 import { createSlice } from "@reduxjs/toolkit";
 import { initialOrdersState, ORDERS } from "../../constants";
-import { fetchOrders } from "./operations";
+import { fetchOrderProducts, fetchOrders } from "./operations";
 
 const ordersSlice = createSlice({
   name: `${ORDERS}`,
@@ -21,6 +21,18 @@ const ordersSlice = createSlice({
         state.loading = false;
         state.error = action.payload as string;
         state.isLoaded = false;
+      })
+      .addCase(fetchOrderProducts.pending, (state) => {
+        state.orderProductsLoading = true;
+        state.error = null;
+      })
+      .addCase(fetchOrderProducts.fulfilled, (state, action) => {
+        state.orderProductsLoading = false;
+        state.orderProducts[action.meta.arg] = action.payload;
+      })
+      .addCase(fetchOrderProducts.rejected, (state, action) => {
+        state.orderProductsLoading = false;
+        state.error = action.payload as string;
       });
   },
 });

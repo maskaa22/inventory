@@ -3,7 +3,9 @@ import type { ProductsState } from "../types/product";
 
 export const initialOrdersState: OrdersState = {
   items: [],
+  orderProducts: {},
   loading: false,
+  orderProductsLoading: false,
   error: null,
   isLoaded: false,
 };

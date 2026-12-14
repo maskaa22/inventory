@@ -1,5 +1,5 @@
 import { useSelector } from "react-redux";
-import type { Product as ProductType } from "../../types/product";
+import type { Product } from "../../types/product";
 import { formatDate } from "../../utils/formatDate";
 import "./Product.css";
 import { selectOrders } from "../../redux/orders/selectors";
@@ -9,13 +9,15 @@ const Product = ({
   guarantee_start,
   guarantee_end,
   order_id,
+  status,
+  isNew,
+  serialNumber,
   photo,
   price,
   title,
-  type,
-}: ProductType) => {
+}: Product) => {
   const orders = useSelector(selectOrders);
-  const orderTitle = orders.find((item) => item.id === order_id)?.title;
+  const order = orders.find((item) => item.id === order_id);
 
   return (
     <Card>
@@ -27,8 +29,15 @@ const Product = ({
         <img src={photo} alt={title} />
       </div>
 
-      <h3 className="product__title">{title}</h3>
-      <p className="product__type">{type}</p>
+      <div className="">
+        <h3 className="product__title">{title}</h3>
+
+        <p className="product__serial-number">SN-{serialNumber}</p>
+      </div>
+
+      <p className="product__status">
+        {status === "available" ? "Свободен" : "В ремонте"}
+      </p>
 
       <div className="product__guarantee-dates d-flex justify-content-center align-items-center flex-column">
         <p>
@@ -39,6 +48,8 @@ const Product = ({
         </p>
       </div>
 
+      <p className="product__isNew">{isNew}</p>
+
       <div className="product__price d-flex justify-content-center align-items-center flex-column">
         <p className="product__total-usd">
           {price.find((item) => item.symbol === "USD")?.value ?? 0} USD
@@ -48,7 +59,16 @@ const Product = ({
         </p>
       </div>
 
-      <p className="product__order">{orderTitle ?? "—"}</p>
+      <p className="product__order">{order?.title}</p>
+
+      <div className="order__date d-flex justify-content-center align-items-center flex-column">
+        <p className="order__date-short">
+          {order && formatDate(order.date, true).short}
+        </p>
+        <p className="order__date-full">
+          {order && formatDate(order.date, true).full}
+        </p>
+      </div>
 
       <button
         type="button"

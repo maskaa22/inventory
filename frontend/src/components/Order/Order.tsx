@@ -1,25 +1,23 @@
-import type { OrderWithProducts } from "../../types/order";
+import { useNavigate } from "react-router-dom";
+import type { Order as OrderType } from "../../types/order";
 import { formatDate } from "../../utils/formatDate";
 import Card from "../Card/Card";
 import "./Order.css";
 
-const Order = ({ title, date, products }: OrderWithProducts) => {
+const Order = ({
+  id,
+  title,
+  date,
+  productsCount,
+  totalUSD,
+  totalUAH,
+}: OrderType) => {
+  const navigate = useNavigate();
+
   const dates = formatDate(date);
 
-  const totalUSD = products.reduce(
-    (sum, product) =>
-      sum + (product.price.find((price) => price.symbol === "USD")?.value ?? 0),
-    0,
-  );
-
-  const totalUAH = products.reduce(
-    (sum, product) =>
-      sum + (product.price.find((price) => price.symbol === "UAH")?.value ?? 0),
-    0,
-  );
-
   return (
-    <Card>
+    <Card onClick={() => navigate(`/orders/${id}`)}>
       <h3 className="order__title">{title}</h3>
 
       <div className="order__products d-flex justify-content-center align-items-center gap-2">
@@ -27,7 +25,7 @@ const Order = ({ title, date, products }: OrderWithProducts) => {
           ◆
         </span>
         <div>
-          <p className="order__products-count">{products.length}</p>
+          <p className="order__products-count">{productsCount}</p>
           <p className="order__products-text">Продукта</p>
         </div>
       </div>

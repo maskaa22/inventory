@@ -50,3 +50,10 @@
 .product__price p {
   line-height: 1.1;
 }
+
+/*_____________________*/
+
+.order__date-short{
+  font-size: 14px;
+  color: #546e7a;
+}
