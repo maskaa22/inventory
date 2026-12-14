@@ -5,12 +5,15 @@ export const initialOrdersState: OrdersState = {
   items: [],
   loading: false,
   error: null,
+  isLoaded: false,
 };
 
 export const initialProductsState: ProductsState = {
   items: [],
   loading: false,
   error: null,
+  isLoaded: false,
+  loadedType: null,
 };
 
 export const ORDERS = "orders";

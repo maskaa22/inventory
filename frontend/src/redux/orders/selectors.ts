@@ -13,6 +13,6 @@ export const selectOrdersWithProducts = createSelector(
   (orders, products) =>
     orders.map((order) => ({
       ...order,
-      products: products.filter((product) => product.order === order.id),
+      products: products.filter((product) => product.order_id === order.id),
     })),
 );

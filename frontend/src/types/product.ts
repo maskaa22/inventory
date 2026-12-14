@@ -23,4 +23,6 @@ export interface ProductsState {
   items: Product[];
   loading: boolean;
   error: string | null;
+  isLoaded: boolean;
+  loadedType: string | null;
 }

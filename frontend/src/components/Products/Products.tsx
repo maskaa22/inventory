@@ -3,7 +3,7 @@ import { selectProducts } from "../../redux/products/selectors";
 import "./Products.css";
 import Product from "../Product/Product";
 import { useEffect, useState } from "react";
-import type { AppDispatch } from "../../redux/store";
+import type { AppDispatch, RootState } from "../../redux/store";
 import { fetchProducts } from "../../redux/products/operations";
 
 const Products = () => {
@@ -12,8 +12,14 @@ const Products = () => {
   const [selectedType, setSelectedType] = useState("");
   const dispatch = useDispatch<AppDispatch>();
 
+  const { isLoaded, loadedType } = useSelector(
+    (state: RootState) => state.products,
+  );
+
   useEffect(() => {
-    dispatch(fetchProducts(selectedType));
+    if (!isLoaded || loadedType !== selectedType) {
+      dispatch(fetchProducts(selectedType));
+    }
   }, [dispatch, selectedType]);
 
   return (
