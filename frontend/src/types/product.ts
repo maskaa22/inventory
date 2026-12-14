@@ -30,8 +30,19 @@ export interface ProductsState {
 }
 
 export interface OrderProduct {
+  id: number;
   title: string;
   photo: string;
-  serial_number: number;
+  serialNumber: number;
   status: ProductStatus;
 }
+
+export type ProductProps =
+  | {
+      product: Product;
+      variant?: "default";
+    }
+  | {
+      product: OrderProduct;
+      variant: "compact";
+    };

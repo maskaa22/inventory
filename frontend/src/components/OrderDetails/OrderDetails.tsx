@@ -5,6 +5,7 @@ import { useDispatch, useSelector } from "react-redux";
 import type { AppDispatch, RootState } from "../../redux/store";
 import { useEffect } from "react";
 import { fetchOrderProducts } from "../../redux/orders/operations";
+import Product from "../Product/Product";
 
 const OrderDetails = ({ order }: OrderDetailsProps) => {
   const navigate = useNavigate();
@@ -51,19 +52,9 @@ const OrderDetails = ({ order }: OrderDetailsProps) => {
         {orderProductsLoading ? (
           <p>Loading products...</p>
         ) : (
-          (orderProducts ?? []).map((product, i) => (
-            <li key={i} className="order-details__product">
-              <div className="order-details__product-image">
-                <img src={product.photo} alt={product.title} />
-              </div>
-
-              <div className="order-details__product-info">
-                <p>{product.title}</p>
-                <span>SN-{product.serial_number}</span>
-                <span>
-                  {product.status === "available" ? "Свободен" : "В ремонте"}
-                </span>
-              </div>
+          (orderProducts ?? []).map((product) => (
+            <li key={product.id}>
+              <Product product={product} variant="compact" />
             </li>
           ))
         )}
