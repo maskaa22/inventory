@@ -55,9 +55,10 @@ export const getOrderProducts = async (
     const [products] = await pool.query(
       `
         SELECT
+          id,
           title,
           photo,
-          serial_number,
+          serial_number AS serialNumber,
           status
         FROM products
         WHERE order_id = ?
