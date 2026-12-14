@@ -3,8 +3,6 @@ import { useDispatch, useSelector } from "react-redux";
 import type { AppDispatch, RootState } from "../redux/store";
 import { useEffect } from "react";
 import { getMe } from "../redux/auth/operations";
-import { fetchOrders } from "../redux/orders/operations";
-import { fetchProducts } from "../redux/products/operations";
 
 const PrivateRoute = () => {
   const dispatch = useDispatch<AppDispatch>();
@@ -12,10 +10,6 @@ const PrivateRoute = () => {
   useEffect(() => {
     dispatch(getMe())
       .unwrap()
-      .then(() => {
-        dispatch(fetchOrders());
-        dispatch(fetchProducts());
-      })
       .catch(() => {
         console.log("User is not authenticated");
       });

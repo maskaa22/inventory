@@ -6,15 +6,16 @@ import { selectOrders } from "../../redux/orders/selectors";
 import Card from "../Card/Card";
 
 const Product = ({
-  guarantee,
-  order,
+  guarantee_start,
+  guarantee_end,
+  order_id,
   photo,
   price,
   title,
   type,
 }: ProductType) => {
   const orders = useSelector(selectOrders);
-  const orderTitle = orders.find((item) => item.id === order)?.title;
+  const orderTitle = orders.find((item) => item.id === order_id)?.title;
 
   return (
     <Card>
@@ -31,10 +32,10 @@ const Product = ({
 
       <div className="product__guarantee-dates d-flex justify-content-center align-items-center flex-column">
         <p>
-          <span>с</span> {formatDate(guarantee.start, true).full}
+          <span>с</span> {formatDate(guarantee_start, true).full}
         </p>
         <p>
-          <span>по</span> {formatDate(guarantee.end, true).full}
+          <span>по</span> {formatDate(guarantee_end, true).full}
         </p>
       </div>
 

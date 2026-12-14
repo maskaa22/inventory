@@ -6,11 +6,13 @@ import { api } from "../../services/api";
 
 export const fetchProducts = createAsyncThunk(
   `${PRODUCTS}/fetchProducts`,
-  async (_, { rejectWithValue }) => {
+  async (type: string, { rejectWithValue }) => {
     try {
-      const { data } = await api.get<{ products: Product[] }>("/db.json");
+      const { data } = await api.get<Product[]>(`/api/${PRODUCTS}`, {
+        params: { type },
+      });
 
-      return data.products;
+      return data;
     } catch (error) {
       if (axios.isAxiosError(error)) {
         return rejectWithValue(error.message);
