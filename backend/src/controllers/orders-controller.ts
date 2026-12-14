@@ -7,7 +7,7 @@ export const getAllOrders = async (
   next: NextFunction,
 ) => {
   try {
-    const [orders] = await pool.query("SELECT * FROM orders");
+    const [orders] = await pool.query("SELECT id, title, date, description FROM orders");
 
     res.status(200).json(orders);
   } catch (error) {
