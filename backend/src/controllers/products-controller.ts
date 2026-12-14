@@ -1,4 +1,5 @@
 import type { Request, Response, NextFunction } from "express";
+import type { ResultSetHeader } from "mysql2";
 import { pool } from "../config/db.js";
 import type {
   ProductBase,
@@ -73,6 +74,30 @@ export const getAllProducts = async (
     );
 
     res.status(200).json(formattedProducts);
+  } catch (error) {
+    console.error(error);
+    next(error);
+  }
+};
+
+export const deleteProduct = async (
+  req: Request,
+  res: Response,
+  next: NextFunction,
+) => {
+  try {
+    const { id } = req.params;
+
+    const [result] = await pool.query<ResultSetHeader>(
+      "DELETE FROM products WHERE id = ?",
+      [id],
+    );
+
+    if (result.affectedRows === 0) {
+      return res.status(404).json({ message: "Product not found" });
+    }
+
+    res.status(200).json({ message: "Product deleted successfully" });
   } catch (error) {
     console.error(error);
     next(error);

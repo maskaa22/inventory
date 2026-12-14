@@ -1,8 +1,10 @@
 import { Router } from "express";
-import { getAllProducts } from "../controllers/products-controller.js";
+import { deleteProduct, getAllProducts } from "../controllers/products-controller.js";
 
 const router = Router();
 
 router.get("/", getAllProducts);
+
+router.delete("/:id", deleteProduct);
 
 export default router;
