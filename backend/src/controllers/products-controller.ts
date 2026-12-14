@@ -43,6 +43,7 @@ export const getAllProducts = async (
             serial_number: row.serial_number,
             is_new: row.is_new,
             photo: row.photo,
+            status: row.status,
             title: row.title,
             type: row.type,
             specification: row.specification,
