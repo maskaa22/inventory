@@ -22,3 +22,20 @@ export const fetchProducts = createAsyncThunk(
     }
   },
 );
+
+export const deleteProduct = createAsyncThunk(
+  `${PRODUCTS}/deleteProduct`,
+  async (id: number, { rejectWithValue }) => {
+    try {
+      await api.delete(`/api/${PRODUCTS}/${id}`);
+
+      return id;
+    } catch (error) {
+      if (axios.isAxiosError(error)) {
+        return rejectWithValue(error.message);
+      }
+
+      return rejectWithValue("Failed to delete product");
+    }
+  },
+);

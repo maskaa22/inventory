@@ -1,63 +1,116 @@
-import { useSelector } from "react-redux";
-import type { Product as ProductType } from "../../types/product";
+import { useDispatch, useSelector } from "react-redux";
+import type { ProductProps } from "../../types/product";
 import { formatDate } from "../../utils/formatDate";
 import "./Product.css";
 import { selectOrders } from "../../redux/orders/selectors";
 import Card from "../Card/Card";
+import { useState } from "react";
+import DeleteProductModal from "../DeleteProductModal/DeleteProductModal";
+import type { AppDispatch } from "../../redux/store";
+import { deleteProduct } from "../../redux/products/operations";
 
-const Product = ({
-  guarantee_start,
-  guarantee_end,
-  order_id,
-  photo,
-  price,
-  title,
-  type,
-}: ProductType) => {
+const Product = ({ product, variant = "default" }: ProductProps) => {
   const orders = useSelector(selectOrders);
-  const orderTitle = orders.find((item) => item.id === order_id)?.title;
+
+  const isFull =
+    variant === "default" &&
+    "order_id" in product &&
+    "guarantee_start" in product &&
+    "guarantee_end" in product &&
+    "price" in product;
+  const order = isFull
+    ? orders.find((item) => item.id === product.order_id)
+    : undefined;
+
+  const dispatch = useDispatch<AppDispatch>();
+
+  const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
 
   return (
-    <Card>
-      <span className="product__icon d-flex justify-content-center align-items-center">
-        ◆
-      </span>
+    <>
+      <Card>
+        <span className="product__icon d-flex justify-content-center align-items-center">
+          ◆
+        </span>
 
-      <div className="product__image">
-        <img src={photo} alt={title} />
-      </div>
+        <div className="product__image">
+          <img src={product.photo} alt={product.title} />
+        </div>
 
-      <h3 className="product__title">{title}</h3>
-      <p className="product__type">{type}</p>
+        <div className="">
+          <h3 className="product__title">{product.title}</h3>
 
-      <div className="product__guarantee-dates d-flex justify-content-center align-items-center flex-column">
-        <p>
-          <span>с</span> {formatDate(guarantee_start, true).full}
+          <p className="product__serial-number">SN-{product.serialNumber}</p>
+        </div>
+
+        <p className="product__status">
+          {product.status === "available" ? "Свободен" : "В ремонте"}
         </p>
-        <p>
-          <span>по</span> {formatDate(guarantee_end, true).full}
-        </p>
-      </div>
 
-      <div className="product__price d-flex justify-content-center align-items-center flex-column">
-        <p className="product__total-usd">
-          {price.find((item) => item.symbol === "USD")?.value ?? 0} USD
-        </p>
-        <p className="product__total-uah">
-          {price.find((item) => item.symbol === "UAH")?.value ?? 0} UAH
-        </p>
-      </div>
+        {isFull && (
+          <>
+            <div className="product__guarantee-dates d-flex justify-content-center align-items-center flex-column">
+              <p>
+                <span>с</span> {formatDate(product.guarantee_start, true).full}
+              </p>
+              <p>
+                <span>по</span> {formatDate(product.guarantee_end, true).full}
+              </p>
+            </div>
 
-      <p className="product__order">{orderTitle ?? "—"}</p>
+            <p className="product__isNew">{product.isNew}</p>
 
-      <button
-        type="button"
-        className="product__delete-button d-flex justify-content-center align-items-center"
-        aria-label="Удалить"
-      >
-        ◆
-      </button>
-    </Card>
+            <div className="product__price d-flex justify-content-center align-items-center flex-column">
+              <p className="product__total-usd">
+                {product.price.find((item) => item.symbol === "USD")?.value ??
+                  0}{" "}
+                USD
+              </p>
+              <p className="product__total-uah">
+                {product.price.find((item) => item.symbol === "UAH")?.value ??
+                  0}{" "}
+                UAH
+              </p>
+            </div>
+
+            <p className="product__order">{order?.title}</p>
+
+            <div className="order__date d-flex justify-content-center align-items-center flex-column">
+              <p className="order__date-short">
+                {order && formatDate(order.date, true).short}
+              </p>
+              <p className="order__date-full">
+                {order && formatDate(order.date, true).full}
+              </p>
+            </div>
+          </>
+        )}
+
+        <button
+          type="button"
+          className="product__delete-button d-flex justify-content-center align-items-center"
+          aria-label="Удалить"
+          onClick={() => setIsDeleteModalOpen(true)}
+        >
+          ◆
+        </button>
+      </Card>
+      {isDeleteModalOpen && (
+        <DeleteProductModal
+          product={{
+            id: product.id,
+            title: product.title,
+            photo: product.photo,
+            serialNumber: product.serialNumber,
+          }}
+          onClose={() => setIsDeleteModalOpen(false)}
+          onConfirm={() => {
+            dispatch(deleteProduct(product.id));
+            setIsDeleteModalOpen(false);
+          }}
+        />
+      )}
+    </>
   );
 };
 

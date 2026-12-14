@@ -52,7 +52,7 @@ const Products = () => {
       <ul className="products__list list-unstyled d-flex flex-column gap-3">
         {products.map((product) => (
           <li key={product.id}>
-            <Product {...product} />
+            <Product product={product} variant="default" />
           </li>
         ))}
       </ul>

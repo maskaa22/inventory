@@ -1,5 +1,7 @@
 import type { RowDataPacket } from "mysql2";
 
+export type ProductStatus = "available" | "in_repair";
+
 export interface ProductBase {
   id: number;
   serial_number: number;
@@ -12,6 +14,7 @@ export interface ProductBase {
   guarantee_end: Date | null;
   order_id: number;
   date: Date;
+  status: ProductStatus;
 }
 
 export interface ProductPrice {

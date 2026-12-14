@@ -1,6 +1,6 @@
 import { createSlice } from "@reduxjs/toolkit";
 import { initialProductsState, PRODUCTS } from "../../constants";
-import { fetchProducts } from "./operations";
+import { deleteProduct, fetchProducts } from "./operations";
 
 const productsSlice = createSlice({
   name: `${PRODUCTS}`,
@@ -20,6 +20,17 @@ const productsSlice = createSlice({
       })
       .addCase(fetchProducts.rejected, (state, action) => {
         state.loading = false;
+        state.error = action.payload as string;
+      })
+      .addCase(deleteProduct.pending, (state) => {
+        state.error = null;
+      })
+      .addCase(deleteProduct.fulfilled, (state, action) => {
+        state.items = state.items.filter(
+          (product) => product.id !== action.payload,
+        );
+      })
+      .addCase(deleteProduct.rejected, (state, action) => {
         state.error = action.payload as string;
       });
   },
