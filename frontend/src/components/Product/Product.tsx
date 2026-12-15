@@ -5,9 +5,13 @@ import "./Product.css";
 import { selectOrders } from "../../redux/orders/selectors";
 import Card from "../Card/Card";
 import { useState } from "react";
-import DeleteProductModal from "../DeleteProductModal/DeleteProductModal";
 import type { AppDispatch } from "../../redux/store";
-import { deleteProduct } from "../../redux/products/operations";
+import { deleteProduct, fetchProducts } from "../../redux/products/operations";
+import {
+  fetchOrderProducts,
+  fetchOrders,
+} from "../../redux/orders/operations";
+import DeleteModal from "../DeleteModal/DeleteModal";
 
 const Product = ({ product, variant = "default" }: ProductProps) => {
   const orders = useSelector(selectOrders);
@@ -23,6 +27,7 @@ const Product = ({ product, variant = "default" }: ProductProps) => {
     : undefined;
 
   const dispatch = useDispatch<AppDispatch>();
+
 
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
 
@@ -116,17 +121,23 @@ const Product = ({ product, variant = "default" }: ProductProps) => {
         </button>
       </Card>
       {isDeleteModalOpen && (
-        <DeleteProductModal
-          product={{
+        <DeleteModal
+          item={{
             id: product.id,
             title: product.title,
             photo: product.photo,
             serialNumber: product.serialNumber,
           }}
           onClose={() => setIsDeleteModalOpen(false)}
-          onConfirm={() => {
-            dispatch(deleteProduct(product.id));
+          onConfirm={async () => {
             setIsDeleteModalOpen(false);
+            await dispatch(deleteProduct(product.id)).unwrap();
+            dispatch(fetchOrders());
+            dispatch(fetchProducts(""));
+
+            if ("order_id" in product) {
+              dispatch(fetchOrderProducts(product.order_id));
+            }
           }}
         />
       )}

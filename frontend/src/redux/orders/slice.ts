@@ -1,6 +1,7 @@
 import { createSlice } from "@reduxjs/toolkit";
 import { initialOrdersState, ORDERS } from "../../constants";
-import { fetchOrderProducts, fetchOrders } from "./operations";
+import { deleteOrder, fetchOrderProducts, fetchOrders } from "./operations";
+import { deleteProduct } from "../products/operations";
 
 const ordersSlice = createSlice({
   name: `${ORDERS}`,
@@ -33,6 +34,42 @@ const ordersSlice = createSlice({
       .addCase(fetchOrderProducts.rejected, (state, action) => {
         state.orderProductsLoading = false;
         state.error = action.payload as string;
+      })
+      .addCase(deleteOrder.pending, (state) => {
+        state.error = null;
+      })
+      .addCase(deleteOrder.fulfilled, (state, action) => {
+        const deletedOrderId = action.payload;
+
+        state.items = state.items.filter(
+          (order) => order.id !== deletedOrderId,
+        );
+
+        delete state.orderProducts[deletedOrderId];
+      })
+      .addCase(deleteOrder.rejected, (state, action) => {
+        state.error = action.payload as string;
+      })
+      .addCase(deleteProduct.fulfilled, (state, action) => {
+        const deletedProductId = action.payload;
+
+        Object.entries(state.orderProducts).forEach(([orderId, products]) => {
+          if (products) {
+            const updatedProducts = products.filter(
+              (product) => product.id !== deletedProductId,
+            );
+
+            state.orderProducts[Number(orderId)] = updatedProducts;
+
+            const order = state.items.find(
+              (item) => item.id === Number(orderId),
+            );
+
+            if (order) {
+              order.productsCount = updatedProducts.length;
+            }
+          }
+        });
       });
   },
 });

@@ -1,17 +1,18 @@
-import type { Product } from "../../types/product";
-import "./DeleteProductModal.css";
 
-interface DeleteProductModalProps {
-  product: Pick<Product, "id" | "title" | "photo" | "serialNumber">;
+import "./DeleteModal.css";
+
+interface DeleteModalProps {
+  item: {
+    id: number;
+    title: string;
+    photo?: string;
+    serialNumber?: number;
+  };
   onClose: () => void;
   onConfirm: () => void;
 }
 
-const DeleteProductModal = ({
-  product,
-  onClose,
-  onConfirm,
-}: DeleteProductModalProps) => {
+const DeleteModal = ({ item, onClose, onConfirm }: DeleteModalProps) => {
   return (
     <div
       className="modal delete-product-modal d-block"
@@ -39,19 +40,27 @@ const DeleteProductModal = ({
 
           <div className="delete-product-modal__body">
             <div className="delete-product-modal__product d-flex align-items-center gap-3">
-              <span className="delete-product-modal__status" aria-hidden="true" />
-              <img
-                src={product.photo}
-                alt={product.title}
-                className="delete-product-modal__image"
+              <span
+                className="delete-product-modal__status"
+                aria-hidden="true"
               />
+              {item.photo && (
+                <img
+                  src={item.photo}
+                  alt={item.title}
+                  className="delete-product-modal__image"
+                />
+              )}
 
               <div className="delete-product-modal__info">
                 <h6 className="delete-product-modal__product-title mb-1">
-                  {product.title}
+                  {item.title}
                 </h6>
                 <span className="delete-product-modal__serial">
-                  SN-{product.serialNumber}
+                  SN-
+                  {item.serialNumber !== undefined
+                    ? `SN-${item.serialNumber}`
+                    : `ID: ${item.id}`}
                 </span>
               </div>
             </div>
@@ -81,4 +90,4 @@ const DeleteProductModal = ({
   );
 };
 
-export default DeleteProductModal;
+export default DeleteModal;

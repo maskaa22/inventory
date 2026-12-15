@@ -2,7 +2,6 @@
   width: 60px;
   height: 40px;
   object-fit: contain;
-  background-color: #c9c7c7;
 }
 
 .product__title {
@@ -169,7 +168,7 @@
 .product__order {
   flex: 0 0 470px;
   min-width: 470px;
-  text-align: right;
+  text-align: left;
   white-space: nowrap;
   overflow: visible;
 }
