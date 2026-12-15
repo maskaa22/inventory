@@ -6,9 +6,12 @@
 }
 
 .product__title {
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 600;
   color: #546e7a;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .product__type {
@@ -27,9 +30,11 @@
 
 .product__guarantee-dates {
   color: #546e7a;
+  font-size: 13px;
+  text-align: center;
 }
 .product__guarantee-dates span {
-  font-size: 14px;
+  font-size: 12px;
 }
 
 .product__order {
@@ -45,6 +50,7 @@
   font-size: 15px;
   cursor: pointer;
   color: #546e7a;
+  margin-left: auto;
 }
 .product__guarantee-dates p,
 .product__price p {
@@ -53,7 +59,119 @@
 
 /*_____________________*/
 
-.order__date-short{
-  font-size: 14px;
+.product__product-order {
+  flex: 0 0 180px;
+  min-width: 0;
+  text-align: right;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
   color: #546e7a;
 }
+
+ .order__date-short {
+   font-size: 12px;
+  color: #546e7a;
+}
+
+.product__icon {
+  flex: 0 0 16px;
+   color: #506670;
+}
+
+.product__icon > span {
+   width: 8px;
+   height: 8px;
+   border-radius: 50%;
+   background: #506670;
+}
+
+.product__icon--available > span {
+   background: #8bc34a;
+}
+
+.product__icon--repair > span {
+   background: #506670;
+}
+
+.product__image {
+  flex: 0 0 60px;
+}
+
+.product__status {
+  flex: 0 0 100px;
+   font-size: 14px;
+   white-space: nowrap;
+ }
+
+ .product__status--available {
+   color: #8bc34a;
+ }
+
+ .product__status--repair::before {
+   background: #536878;
+   box-shadow: 0 0 0 4px #edf1f3;
+}
+
+.product__guarantee-dates {
+  flex: 0 0 170px;
+}
+
+.product__isNew {
+  flex: 0 0 30px;
+  text-align: center;
+   font-size: 11px;
+   white-space: nowrap;
+}
+
+.product__isNew--new {
+   color: #546e7a;
+}
+
+.product__isNew--used {
+   color: #546e7a;
+}
+
+.product__info {
+  flex: 0 0 250px;
+  min-width: 0;
+}
+
+.product__serial-number {
+  font-size: 12px;
+  color: #8b9aa3;
+}
+
+.product__price {
+  flex: 0 0 120px;
+  text-align: right;
+}
+
+.product__total-usd,
+.product__total-uah {
+  color: #546e7a;
+  white-space: nowrap;
+}
+
+.product__total-uah {
+  font-size: 14px;
+  color: #8b9aa3;
+}
+
+.product__order {
+  flex: 0 0 470px;
+  min-width: 470px;
+  text-align: right;
+  white-space: nowrap;
+  overflow: visible;
+}
+
+.order__date {
+  flex: 0 0 130px;
+  text-align: right;
+}
+
+.product__delete-button {
+  flex: 0 0 32px;
+  margin-left: 0;
+} 

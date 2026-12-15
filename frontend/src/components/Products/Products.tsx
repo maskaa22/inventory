@@ -49,13 +49,15 @@ const Products = () => {
         </div>
       </div>
 
-      <ul className="products__list list-unstyled d-flex flex-column gap-3">
-        {products.map((product) => (
-          <li key={product.id}>
-            <Product product={product} variant="default" />
-          </li>
-        ))}
-      </ul>
+      <div className="products__content">
+        <ul className="products__list list-unstyled d-flex flex-column gap-3">
+          {products.map((product) => (
+            <li key={product.id}>
+              <Product product={product} variant="default" />
+            </li>
+          ))}
+        </ul>
+      </div>
     </section>
   );
 };

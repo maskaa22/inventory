@@ -9,7 +9,7 @@ interface CardProps {
 const Card = ({ children, onClick }: CardProps) => {
   return (
     <article
-      className="card-container d-flex flex-row justify-content-between align-items-center"
+      className="card-container d-flex flex-row align-items-center"
       onClick={onClick}
     >
       {children}

@@ -35,7 +35,7 @@ const Order = ({
         <p className="order__date-full">{dates.full}</p>
       </div>
 
-      <div className="order__total d-flex justify-content-center align-items-center flex-column">
+      <div className="order__total d-flex justify-content-center align-items-end flex-column">
         <p className="order__total-usd">{totalUSD} USD</p>
         <p className="order__total-uah">{totalUAH} UAH</p>
       </div>
