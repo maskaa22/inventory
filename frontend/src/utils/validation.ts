@@ -7,23 +7,23 @@ import type {
 
 const validateEmail = (email: string): string | undefined => {
   if (!email.trim()) {
-    return "Необходимо указать адрес электронной почты";
+    return "validation.emailRequired";
   }
 
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
   if (!emailRegex.test(email.trim())) {
-    return "Введите корректный адрес электронной почты";
+    return "validation.emailInvalid";
   }
 };
 
 const validatePassword = (password: string): string | undefined => {
   if (!password.trim()) {
-    return "Требуется пароль";
+    return "validation.passwordRequired";
   }
 
   if (password.length < 4) {
-    return "Не менее 4 символов";
+    return "validation.passwordMin";
   }
 };
 
@@ -45,9 +45,9 @@ export const validateRegister = (
   const errors: RegisterErrors = {};
 
   if (!values.name.trim()) {
-    errors.name = "Необходимо указать имя";
+    errors.name = "validation.nameRequired";
   } else if (values.name.trim().length < 2) {
-    errors.name = "Не менее 2 символов";
+    errors.name = "validation.nameMin";
   }
 
   const emailError = validateEmail(values.email);

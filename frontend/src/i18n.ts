@@ -59,6 +59,14 @@ i18n.use(initReactI18next).init({
           title: "Page not found",
           text: "Unfortunately, the page you are looking for does not exist.",
         },
+        validation: {
+          emailRequired: "Email is required",
+          emailInvalid: "Please enter a valid email address",
+          passwordRequired: "Password is required",
+          passwordMin: "Password must contain at least 4 characters",
+          nameRequired: "Name is required",
+          nameMin: "Name must contain at least 2 characters",
+        },
       },
     },
     [RU]: {
@@ -110,6 +118,14 @@ i18n.use(initReactI18next).init({
         notFound: {
           title: "Страница не найдена",
           text: "К сожалению, страница, которую вы ищете, не существует.",
+        },
+        validation: {
+          emailRequired: "Необходимо указать адрес электронной почты",
+          emailInvalid: "Введите корректный адрес электронной почты",
+          passwordRequired: "Требуется пароль",
+          passwordMin: "Не менее 4 символов",
+          nameRequired: "Необходимо указать имя",
+          nameMin: "Не менее 2 символов",
         },
       },
     },

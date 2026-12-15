@@ -6,11 +6,14 @@ import { useNavigate } from "react-router-dom";
 import "./Styles.css";
 import type { RegisterErrors } from "../types/auth";
 import { validateRegister } from "../utils/validation";
+import { useTranslation } from "react-i18next";
 
 const RegisterPage = () => {
   const dispatch = useDispatch<AppDispatch>();
   const navigate = useNavigate();
   const { loading, error } = useSelector((state: RootState) => state.auth);
+
+  const { t } = useTranslation();
 
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -86,7 +89,7 @@ const RegisterPage = () => {
               required
             />
             {touched.name && errors.name && (
-              <div className="invalid-feedback">{errors.name}</div>
+              <div className="invalid-feedback">{t(errors.name)}</div>
             )}
           </div>
 
@@ -104,7 +107,7 @@ const RegisterPage = () => {
               required
             />
             {touched.email && errors.email && (
-              <div className="invalid-feedback">{errors.email}</div>
+              <div className="invalid-feedback">{t(errors.email)}</div>
             )}
           </div>
 
@@ -122,7 +125,7 @@ const RegisterPage = () => {
               required
             />
             {touched.password && errors.password && (
-              <div className="invalid-feedback">{errors.password}</div>
+              <div className="invalid-feedback">{t(errors.password)}</div>
             )}
           </div>
 

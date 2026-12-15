@@ -7,10 +7,13 @@ import { useNavigate } from "react-router-dom";
 import "./Styles.css";
 import type { LoginErrors } from "../types/auth";
 import { validateLogin } from "../utils/validation";
+import { useTranslation } from "react-i18next";
 
 const LoginPage = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+
+  const { t } = useTranslation();
 
   const dispatch = useDispatch<AppDispatch>();
   const navigate = useNavigate();
@@ -86,7 +89,7 @@ const LoginPage = () => {
               required
             />
             {touched.email && errors.email && (
-              <div className="invalid-feedback">{errors.email}</div>
+              <div className="invalid-feedback">{t(errors.email)}</div>
             )}
           </div>
 
@@ -107,7 +110,7 @@ const LoginPage = () => {
               required
             />
             {touched.password && errors.password && (
-              <div className="invalid-feedback">{errors.password}</div>
+              <div className="invalid-feedback">{t(errors.password)}</div>
             )}
           </div>
 
