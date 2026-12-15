@@ -5,9 +5,12 @@ import type { RootState } from "../../redux/store";
 
 import { useParams } from "react-router-dom";
 import OrderDetails from "../OrderDetails/OrderDetails";
+import Loader from "../Loader/Loader";
 
 const Orders = () => {
-  const orders = useSelector((state: RootState) => state.orders.items);
+  const { items: orders, loading } = useSelector(
+    (state: RootState) => state.orders,
+  );
 
   const { orderId } = useParams();
 
@@ -27,25 +30,29 @@ const Orders = () => {
         </div>
       </div>
 
-      <div
-        className={`orders__content ${
-          selectedOrder ? "orders__content--selected" : ""
-        }`}
-      >
-        <ul className="orders__list d-flex flex-column gap-3">
-          {orders.map((order) => (
-            <li key={order.id}>
-              <Order key={order.id} {...order} />
-            </li>
-          ))}
-        </ul>
+      {loading ? (
+        <Loader />
+      ) : (
+        <div
+          className={`orders__content ${
+            selectedOrder ? "orders__content--selected" : ""
+          }`}
+        >
+          <ul className="orders__list d-flex flex-column gap-3">
+            {orders.map((order) => (
+              <li key={order.id}>
+                <Order key={order.id} {...order} />
+              </li>
+            ))}
+          </ul>
 
-        {selectedOrder && (
-          <div className="orders__details">
-            {selectedOrder && <OrderDetails order={selectedOrder} />}
-          </div>
-        )}
-      </div>
+          {selectedOrder && (
+            <div className="orders__details">
+              {selectedOrder && <OrderDetails order={selectedOrder} />}
+            </div>
+          )}
+        </div>
+      )}
     </section>
   );
 };

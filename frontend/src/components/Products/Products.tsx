@@ -5,6 +5,7 @@ import Product from "../Product/Product";
 import { useEffect, useState } from "react";
 import type { AppDispatch, RootState } from "../../redux/store";
 import { fetchProducts } from "../../redux/products/operations";
+import Loader from "../Loader/Loader";
 
 const Products = () => {
   const products = useSelector(selectProducts);
@@ -12,7 +13,7 @@ const Products = () => {
   const [selectedType, setSelectedType] = useState("");
   const dispatch = useDispatch<AppDispatch>();
 
-  const { isLoaded, loadedType } = useSelector(
+  const { isLoaded, loadedType, loading } = useSelector(
     (state: RootState) => state.products,
   );
 
@@ -50,13 +51,17 @@ const Products = () => {
       </div>
 
       <div className="products__content">
-        <ul className="products__list list-unstyled d-flex flex-column gap-3">
-          {products.map((product) => (
-            <li key={product.id}>
-              <Product product={product} variant="default" />
-            </li>
-          ))}
-        </ul>
+        {loading ? (
+          <Loader />
+        ) : (
+          <ul className="products__list list-unstyled d-flex flex-column gap-3">
+            {products.map((product) => (
+              <li key={product.id}>
+                <Product product={product} variant="default" />
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
     </section>
   );
