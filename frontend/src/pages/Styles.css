@@ -34,3 +34,29 @@
   color: #2c3c44;
   margin-bottom: 40px;
 }
+
+.not-found {
+  min-height: 60vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.not-found__code {
+  font-size: 100px;
+  font-weight: 700;
+  color: #7cb342;
+  margin-bottom: 10px;
+}
+
+.not-found__title {
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+
+.not-found__text {
+  color: #777;
+  font-size: 16px;
+}

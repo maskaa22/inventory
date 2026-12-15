@@ -9,6 +9,7 @@ import PrivateRoute from "./components/PrivateRoute";
 import PublicRoute from "./components/PublicRoute";
 import RegisterPage from "./pages/RegisterPage";
 import SettingsPage from "./pages/SettingsPage";
+import NotFoundPage from "./pages/NotFoundPage";
 
 const App = () => {
   return (
@@ -24,8 +25,12 @@ const App = () => {
           <Route path="orders/:orderId" element={<OrdersPage />} />
           <Route path="products" element={<ProductsPage />} />
           <Route path="settings" element={<SettingsPage />} />
+
+          <Route path="*" element={<NotFoundPage />} />
         </Route>
       </Route>
+
+      
     </Routes>
   );
 };
