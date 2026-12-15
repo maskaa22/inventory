@@ -23,4 +23,7 @@ export const pool = mysql.createPool({
   connectionLimit: 10,
   queueLimit: 0,
   allowPublicKeyRetrieval: process.env.DB_ALLOW_PUBLIC_KEY_RETRIEVAL === "true",
+  ...(process.env.DB_ENABLE_SSL === "true" && {
+    ssl: { minVersion: "TLSv1.2" },
+  }),
 });
