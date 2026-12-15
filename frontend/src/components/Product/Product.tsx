@@ -28,7 +28,7 @@ const Product = ({ product, variant = "default" }: ProductProps) => {
 
   return (
     <>
-      <Card>
+      <Card className={variant === "compact" ? "product-card--compact" : "product-card--full"}>
         <span
           className={`product__icon d-flex justify-content-center align-items-center ${
             product.status === "available"

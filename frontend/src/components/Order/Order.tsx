@@ -1,4 +1,4 @@
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import type { Order as OrderType } from "../../types/order";
 import { formatDate } from "../../utils/formatDate";
 import Card from "../Card/Card";
@@ -13,11 +13,16 @@ const Order = ({
   totalUAH,
 }: OrderType) => {
   const navigate = useNavigate();
+  const { orderId } = useParams();
+  const isSelected = Number(orderId) === id;
 
   const dates = formatDate(date);
 
   return (
-    <Card onClick={() => navigate(`/orders/${id}`)}>
+    <Card
+      className="order-card"
+      onClick={() => navigate(`/orders/${id}`)}
+    >
       <h3 className="order__title">{title}</h3>
 
       <div className="order__products d-flex justify-content-center align-items-center gap-2">
@@ -42,10 +47,18 @@ const Order = ({
 
       <button
         type="button"
-        className="order__delete-button d-flex justify-content-center align-items-center"
-        aria-label="Удалить"
+        className={`order__delete-button d-flex justify-content-center align-items-center ${
+          isSelected ? "order__delete-button--selected" : ""
+        }`}
+        aria-label={isSelected ? "Selected order" : "Show products"}
       >
-        <img src="/delete.svg" alt="Inventory" />
+        {isSelected ? (
+          <span className="order__selected-arrow" aria-hidden="true">
+            ›
+          </span>
+        ) : (
+          <img src="/delete.svg" alt="Inventory" />
+        )}
       </button>
     </Card>
   );
