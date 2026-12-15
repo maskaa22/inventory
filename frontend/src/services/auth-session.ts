@@ -1,8 +1,11 @@
-import { clearAuth } from "../redux/auth/slice";
-import { store } from "../redux/store";
+let sessionExpiredHandler: (() => void) | undefined;
+
+export const setSessionExpiredHandler = (handler: () => void) => {
+  sessionExpiredHandler = handler;
+};
 
 export const handleSessionExpired = () => {
-  store.dispatch(clearAuth());
+  sessionExpiredHandler?.();
 
   if (
     window.location.pathname !== "/login" &&

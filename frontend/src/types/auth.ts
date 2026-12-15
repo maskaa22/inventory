@@ -33,3 +33,18 @@ export interface RegisterCredentials {
   email: string;
   password: string;
 }
+
+export interface LoginFormValues {
+  email: string;
+  password: string;
+}
+
+export interface RegisterFormValues extends LoginFormValues {
+  name: string;
+}
+
+export type LoginErrors = Partial<Record<keyof LoginFormValues, string>>;
+
+export type RegisterErrors = Partial<
+  Record<keyof RegisterFormValues, string>
+>;

@@ -7,14 +7,14 @@ import Card from "../Card/Card";
 import { useState } from "react";
 import type { AppDispatch } from "../../redux/store";
 import { deleteProduct, fetchProducts } from "../../redux/products/operations";
-import {
-  fetchOrderProducts,
-  fetchOrders,
-} from "../../redux/orders/operations";
+import { fetchOrderProducts, fetchOrders } from "../../redux/orders/operations";
 import DeleteModal from "../DeleteModal/DeleteModal";
+import { useTranslation } from "react-i18next";
 
 const Product = ({ product, variant = "default" }: ProductProps) => {
   const orders = useSelector(selectOrders);
+
+  const { t } = useTranslation();
 
   const isFull =
     variant === "default" &&
@@ -28,12 +28,15 @@ const Product = ({ product, variant = "default" }: ProductProps) => {
 
   const dispatch = useDispatch<AppDispatch>();
 
-
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
 
   return (
     <>
-      <Card className={variant === "compact" ? "product-card--compact" : "product-card--full"}>
+      <Card
+        className={
+          variant === "compact" ? "product-card--compact" : "product-card--full"
+        }
+      >
         <span
           className={`product__icon d-flex justify-content-center align-items-center ${
             product.status === "available"
@@ -61,7 +64,9 @@ const Product = ({ product, variant = "default" }: ProductProps) => {
               : "product__status--repair"
           }`}
         >
-          {product.status === "available" ? "Свободен" : "В ремонте"}
+          {product.status === "available"
+            ? t("productLanguage.status.available")
+            : t("productLanguage.status.repair")}
         </p>
 
         {isFull && (
@@ -82,7 +87,9 @@ const Product = ({ product, variant = "default" }: ProductProps) => {
                   : "product__isNew--used"
               }`}
             >
-              {product.isNew === 1 ? "новый" : "Б / У"}
+              {product.isNew === 1
+                ? t("productLanguage.condition.new")
+                : t("productLanguage.condition.used")}
             </p>
 
             <div className="product__price d-flex justify-content-center align-items-center flex-column">

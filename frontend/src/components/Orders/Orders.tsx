@@ -5,9 +5,15 @@ import type { RootState } from "../../redux/store";
 
 import { useParams } from "react-router-dom";
 import OrderDetails from "../OrderDetails/OrderDetails";
+import Loader from "../Loader/Loader";
+import { useTranslation } from "react-i18next";
 
 const Orders = () => {
-  const orders = useSelector((state: RootState) => state.orders.items);
+  const { items: orders, loading } = useSelector(
+    (state: RootState) => state.orders,
+  );
+
+  const { t } = useTranslation();
 
   const { orderId } = useParams();
 
@@ -22,30 +28,34 @@ const Orders = () => {
           </span>
         </p>
         <div className="orders__header-text d-flex align-items-center">
-          <h2 className="orders__title">Приходы /</h2>
+          <h2 className="orders__title">{t("ordersLanguage.title")} /</h2>
           <span className="orders__count">{orders.length}</span>
         </div>
       </div>
 
-      <div
-        className={`orders__content ${
-          selectedOrder ? "orders__content--selected" : ""
-        }`}
-      >
-        <ul className="orders__list d-flex flex-column gap-3">
-          {orders.map((order) => (
-            <li key={order.id}>
-              <Order key={order.id} {...order} />
-            </li>
-          ))}
-        </ul>
+      {loading ? (
+        <Loader />
+      ) : (
+        <div
+          className={`orders__content ${
+            selectedOrder ? "orders__content--selected" : ""
+          }`}
+        >
+          <ul className="orders__list d-flex flex-column gap-3">
+            {orders.map((order) => (
+              <li key={order.id}>
+                <Order key={order.id} {...order} />
+              </li>
+            ))}
+          </ul>
 
-        {selectedOrder && (
-          <div className="orders__details">
-            {selectedOrder && <OrderDetails order={selectedOrder} />}
-          </div>
-        )}
-      </div>
+          {selectedOrder && (
+            <div className="orders__details">
+              {selectedOrder && <OrderDetails order={selectedOrder} />}
+            </div>
+          )}
+        </div>
+      )}
     </section>
   );
 };

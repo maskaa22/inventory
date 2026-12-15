@@ -1,9 +1,12 @@
-import { Outlet } from "react-router-dom";
+import { Outlet, useLocation } from "react-router-dom";
 import "./Layout.css";
 import Sidebar from "../components/Sidebar/Sidebar";
 import TopMenu from "../components/TopMenu/TopMenu";
 
 const Layout = () => {
+
+  const location = useLocation();
+
   return (
     <div className="main-layout">
       <TopMenu />
@@ -12,7 +15,9 @@ const Layout = () => {
         <Sidebar />
 
         <main className="main-layout__content">
-          <Outlet />
+          <div className="page-transition" key={location.pathname}>
+            <Outlet />
+          </div>
         </main>
       </div>
     </div>

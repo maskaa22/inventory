@@ -5,6 +5,8 @@ import Product from "../Product/Product";
 import { useEffect, useState } from "react";
 import type { AppDispatch, RootState } from "../../redux/store";
 import { fetchProducts } from "../../redux/products/operations";
+import Loader from "../Loader/Loader";
+import { useTranslation } from "react-i18next";
 
 const Products = () => {
   const products = useSelector(selectProducts);
@@ -12,7 +14,9 @@ const Products = () => {
   const [selectedType, setSelectedType] = useState("");
   const dispatch = useDispatch<AppDispatch>();
 
-  const { isLoaded, loadedType } = useSelector(
+  const { t } = useTranslation();
+
+  const { isLoaded, loadedType, loading } = useSelector(
     (state: RootState) => state.products,
   );
 
@@ -26,7 +30,7 @@ const Products = () => {
     <section className="products container">
       <div className="products__header d-flex align-items-start gap-3">
         <div className="products__header-title d-flex align-items-center">
-          <h2 className="products__title">Продукты / </h2>
+          <h2 className="products__title">{t("productsLanguage.title")} / </h2>
           <span className="products__count">{products.length}</span>
         </div>
 
@@ -50,13 +54,17 @@ const Products = () => {
       </div>
 
       <div className="products__content">
-        <ul className="products__list list-unstyled d-flex flex-column gap-3">
-          {products.map((product) => (
-            <li key={product.id}>
-              <Product product={product} variant="default" />
-            </li>
-          ))}
-        </ul>
+        {loading ? (
+          <Loader />
+        ) : (
+          <ul className="products__list list-unstyled d-flex flex-column gap-3">
+            {products.map((product) => (
+              <li key={product.id}>
+                <Product product={product} variant="default" />
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
     </section>
   );

@@ -1,4 +1,4 @@
-
+import { useTranslation } from "react-i18next";
 import "./DeleteModal.css";
 
 interface DeleteModalProps {
@@ -13,6 +13,8 @@ interface DeleteModalProps {
 }
 
 const DeleteModal = ({ item, onClose, onConfirm }: DeleteModalProps) => {
+  const { t } = useTranslation();
+
   return (
     <div
       className="modal delete-product-modal d-block"
@@ -26,7 +28,7 @@ const DeleteModal = ({ item, onClose, onConfirm }: DeleteModalProps) => {
         <div className="modal-content delete-product-modal__content border-0 shadow">
           <div className="delete-product-modal__header d-flex align-items-center">
             <h5 className="delete-product-modal__title mb-0">
-              Вы уверены, что хотите удалить этот приход?
+              {t("modal.title")}
             </h5>
             <button
               type="button"
@@ -72,7 +74,7 @@ const DeleteModal = ({ item, onClose, onConfirm }: DeleteModalProps) => {
               className="delete-product-modal__cancel"
               onClick={onClose}
             >
-              ОТМЕНИТЬ
+              {t("modal.buttonNo")}
             </button>
 
             <button
@@ -81,7 +83,7 @@ const DeleteModal = ({ item, onClose, onConfirm }: DeleteModalProps) => {
               onClick={onConfirm}
             >
               <span aria-hidden="true">🗑</span>
-              УДАЛИТЬ
+              {t("modal.buttonYes")}
             </button>
           </div>
         </div>
