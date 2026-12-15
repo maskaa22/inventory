@@ -2,10 +2,9 @@ import type { Request, Response, NextFunction } from "express";
 import type { ResultSetHeader } from "mysql2";
 import { pool } from "../config/db.js";
 import type {
-  ProductBase,
+  ProductApi,
   ProductPrice,
   ProductRow,
-  ProductWithPrice,
 } from "../types/product.js";
 
 export const getAllProducts = async (
@@ -34,15 +33,15 @@ export const getAllProducts = async (
       [selectedType, selectedType],
     );
 
-    const formattedProducts = products.reduce<ProductWithPrice[]>(
+    const formattedProducts = products.reduce<ProductApi[]>(
       (acc, row) => {
         let product = acc.find((item) => item.id === row.id);
 
         if (!product) {
           product = {
             id: row.id,
-            serial_number: row.serial_number,
-            is_new: row.is_new,
+            serialNumber: row.serial_number,
+            isNew: row.is_new,
             photo: row.photo,
             status: row.status,
             title: row.title,

@@ -7,7 +7,7 @@ const Sidebar = () => {
       <div className="sidebar__user">
         <img
           className="sidebar__user-photo"
-          src="/images/user.jpg"
+          src="/man.webp"
           alt="User profile"
         />
 

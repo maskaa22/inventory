@@ -2,10 +2,20 @@
   font-size: 18px;
   text-decoration: underline;
   color: #546e7a;
+  flex: 1 1 320px;
+  min-width: 0;
+  max-width: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.order__products {
+  flex: 0 0 140px;
 }
 
 .order__products-icon {
-  border: 1px solid gray;
+  border: 1px solid #baccd4;
   border-radius: 50%;
   width: 36px;
   height: 36px;
@@ -15,6 +25,18 @@
   font-size: 18px;
   color: #546e7a;
 }
+
+.order__date {
+  flex: 0 0 170px;
+  text-align: center;
+}
+
+.order__total {
+  flex: 0 0 150px;
+  align-items: flex-start !important;
+  text-align: left;
+}
+
 .order__products-text,
 .order__date-short,
 .order__total-usd {
@@ -33,6 +55,12 @@
   font-size: 15px;
   cursor: pointer;
   color: #546e7a;
+  flex: 0 0 32px;
+  margin-left: 0;
+}
+
+.order-card {
+  gap: 32px;
 }
 .order__products p,
 .order__date p,
@@ -41,4 +69,24 @@
 }
 
 .order__delete-button:hover {
+}
+
+.order__delete-button--selected {
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  display: flex !important;
+  width: 52px;
+  height: auto;
+  border-radius: 4px;
+  background-color: #edf1f4;
+  margin-left: 0;
+}
+
+.order__selected-arrow {
+  color: #a0b1bc;
+  font-size: 38px;
+  line-height: 1;
+  transform: translateY(-2px);
 }

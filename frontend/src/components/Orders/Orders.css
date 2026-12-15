@@ -34,11 +34,23 @@
 }
 
 .orders__content--selected .orders__list {
-  flex-basis: 50%;
+  flex: 0 0 35%;
+}
+
+.orders__content--selected .orders__list .order__title {
+  display: none;
+}
+
+.orders__content--selected .orders__list .order__total {
+  display: none !important;
+}
+
+.orders__content--selected .orders__list .order__delete-button:not(.order__delete-button--selected) {
+  display: none !important;
 }
 
 .orders__details {
-  flex: 0 0 50%;
+  flex: 0 0 65%;
   min-width: 0;
   animation: details-appear 0.3s ease;
 }

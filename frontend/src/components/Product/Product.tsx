@@ -28,22 +28,34 @@ const Product = ({ product, variant = "default" }: ProductProps) => {
 
   return (
     <>
-      <Card>
-        <span className="product__icon d-flex justify-content-center align-items-center">
-          ◆
+      <Card className={variant === "compact" ? "product-card--compact" : "product-card--full"}>
+        <span
+          className={`product__icon d-flex justify-content-center align-items-center ${
+            product.status === "available"
+              ? "product__icon--available"
+              : "product__icon--repair"
+          }`}
+        >
+          <span aria-hidden="true" />
         </span>
 
         <div className="product__image">
           <img src={product.photo} alt={product.title} />
         </div>
 
-        <div className="">
+        <div className="product__info">
           <h3 className="product__title">{product.title}</h3>
 
           <p className="product__serial-number">SN-{product.serialNumber}</p>
         </div>
 
-        <p className="product__status">
+        <p
+          className={`product__status ${
+            product.status === "available"
+              ? "product__status--available"
+              : "product__status--repair"
+          }`}
+        >
           {product.status === "available" ? "Свободен" : "В ремонте"}
         </p>
 
@@ -58,7 +70,15 @@ const Product = ({ product, variant = "default" }: ProductProps) => {
               </p>
             </div>
 
-            <p className="product__isNew">{product.isNew}</p>
+            <p
+              className={`product__isNew ${
+                product.isNew === 1
+                  ? "product__isNew--new"
+                  : "product__isNew--used"
+              }`}
+            >
+              {product.isNew === 1 ? "новый" : "Б / У"}
+            </p>
 
             <div className="product__price d-flex justify-content-center align-items-center flex-column">
               <p className="product__total-usd">
@@ -92,7 +112,7 @@ const Product = ({ product, variant = "default" }: ProductProps) => {
           aria-label="Удалить"
           onClick={() => setIsDeleteModalOpen(true)}
         >
-          ◆
+          <img src="/delete.svg" alt="Inventory" />
         </button>
       </Card>
       {isDeleteModalOpen && (

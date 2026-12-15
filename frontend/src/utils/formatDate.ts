@@ -2,25 +2,26 @@ export const formatDate = (date: string, numericMonth = false) => {
   const parsedDate = new Date(date);
 
   return {
-    short: `${parsedDate.toLocaleDateString("en-GB", {
+    short: `${parsedDate.toLocaleDateString("ru-RU", {
       day: "2-digit",
-    })} / ${parsedDate.toLocaleDateString("en-US", {
+    })} / ${parsedDate.toLocaleDateString("ru-RU", {
       month: "2-digit"
     })}`,
-    full: `${parsedDate.toLocaleDateString("en-GB", {
+    full: `${parsedDate.toLocaleDateString("ru-RU", {
       day: "2-digit",
-    })} / ${parsedDate.toLocaleDateString("en-US", {
+    })} / ${parsedDate.toLocaleDateString("ru-RU", {
       month: numericMonth ? "2-digit" : "short",
     })} / ${parsedDate.getFullYear()}`,
   };
 };
 
 export const formatMonth = (date: Date) => {
-  return date.toLocaleDateString("en-GB", { month: "short" }).toUpperCase();
+  const month = date.toLocaleDateString("ru-RU", { month: "short" });
+  return month.charAt(0).toUpperCase() + month.slice(1);
 };
 
 export const formatTime = (date: Date) => {
-  return date.toLocaleTimeString("en-GB", {
+  return date.toLocaleTimeString("ru-RU", {
     hour: "2-digit",
     minute: "2-digit",
     hour12: false,

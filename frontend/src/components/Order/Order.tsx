@@ -1,4 +1,4 @@
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import type { Order as OrderType } from "../../types/order";
 import { formatDate } from "../../utils/formatDate";
 import Card from "../Card/Card";
@@ -13,16 +13,21 @@ const Order = ({
   totalUAH,
 }: OrderType) => {
   const navigate = useNavigate();
+  const { orderId } = useParams();
+  const isSelected = Number(orderId) === id;
 
   const dates = formatDate(date);
 
   return (
-    <Card onClick={() => navigate(`/orders/${id}`)}>
+    <Card
+      className="order-card"
+      onClick={() => navigate(`/orders/${id}`)}
+    >
       <h3 className="order__title">{title}</h3>
 
       <div className="order__products d-flex justify-content-center align-items-center gap-2">
         <span className="order__products-icon d-flex justify-content-center align-items-center">
-          ◆
+          <img src="/menu.svg" alt="Inventory" />
         </span>
         <div>
           <p className="order__products-count">{productsCount}</p>
@@ -35,17 +40,25 @@ const Order = ({
         <p className="order__date-full">{dates.full}</p>
       </div>
 
-      <div className="order__total d-flex justify-content-center align-items-center flex-column">
+      <div className="order__total d-flex justify-content-center align-items-end flex-column">
         <p className="order__total-usd">{totalUSD} USD</p>
         <p className="order__total-uah">{totalUAH} UAH</p>
       </div>
 
       <button
         type="button"
-        className="order__delete-button d-flex justify-content-center align-items-center"
-        aria-label="Удалить"
+        className={`order__delete-button d-flex justify-content-center align-items-center ${
+          isSelected ? "order__delete-button--selected" : ""
+        }`}
+        aria-label={isSelected ? "Selected order" : "Show products"}
       >
-        ◆
+        {isSelected ? (
+          <span className="order__selected-arrow" aria-hidden="true">
+            ›
+          </span>
+        ) : (
+          <img src="/delete.svg" alt="Inventory" />
+        )}
       </button>
     </Card>
   );

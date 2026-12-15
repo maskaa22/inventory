@@ -13,12 +13,12 @@ const TopMenu = () => {
     return () => clearInterval(intervalId);
   }, []);
 
- 
-
   return (
     <header className="top-menu">
       <div className="top-menu__logo">
-        <div className="top-menu__logo-icon">◆</div>
+        <div className="top-menu__logo-icon">
+          <img src="/logo.svg" alt="Inventory" />
+        </div>
         <div className="top-menu__logo-text">INVENTORY</div>
       </div>
 
@@ -31,16 +31,26 @@ const TopMenu = () => {
       </div>
 
       <div className="top-menu__date">
-        <span className="top-menu__today">Today</span>
+        <span className="top-menu__today">
+          {currentDate
+            .toLocaleDateString("ru-RU", { weekday: "long" })
+            .charAt(0)
+            .toUpperCase() +
+            currentDate
+              .toLocaleDateString("ru-RU", { weekday: "long" })
+              .slice(1)}
+        </span>
 
-        <div className="top-menu__date-info">
+        <div className="top-menu__date-info d-flex align-items-center gap-3">
           <span className="top-menu__date-info-data">
             <strong>{currentDate.getDate()}</strong> {formatMonth(currentDate)},{" "}
             {currentDate.getFullYear()}{" "}
           </span>
 
-          <span className="top-menu__date-info-time">
-            <span className="top-menu__clock-icon">◆</span>
+          <span className="top-menu__date-info-time d-flex align-items-center gap-1">
+            <span className="top-menu__clock-icon">
+              <img src="/clock.svg" alt="Inventory" />
+            </span>
             {formatTime(currentDate)}
           </span>
         </div>

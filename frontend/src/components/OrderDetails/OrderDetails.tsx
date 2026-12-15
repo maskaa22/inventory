@@ -44,7 +44,7 @@ const OrderDetails = ({ order }: OrderDetailsProps) => {
 
         <button className="d-flex align-items-center gap-1 order-details__add-btn">
           <span>+</span>
-          Add product
+          Добавить продукт
         </button>
       </div>
 
