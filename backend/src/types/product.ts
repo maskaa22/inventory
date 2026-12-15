@@ -30,3 +30,19 @@ export interface ProductRow extends ProductBase, RowDataPacket {
 export interface ProductWithPrice extends ProductBase {
   price: ProductPrice[];
 }
+
+export interface ProductApi {
+  id: number;
+  serialNumber: number;
+  isNew: number;
+  photo: string | null;
+  status: ProductStatus;
+  title: string;
+  type: string;
+  specification: string | null;
+  guarantee_start: Date | null;
+  guarantee_end: Date | null;
+  order_id: number;
+  date: Date;
+  price: ProductPrice[];
+}
