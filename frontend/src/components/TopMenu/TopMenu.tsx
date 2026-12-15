@@ -1,9 +1,11 @@
 import { useEffect, useState } from "react";
 import "./TopMenu.css";
 import { formatMonth, formatTime } from "../../utils/formatDate";
+import { socket } from "../../services/socket";
 
 const TopMenu = () => {
   const [currentDate, setCurrentDate] = useState(new Date());
+  const [activeSessions, setActiveSessions] = useState(0);
 
   useEffect(() => {
     const intervalId = setInterval(() => {
@@ -11,6 +13,19 @@ const TopMenu = () => {
     }, 1000);
 
     return () => clearInterval(intervalId);
+  }, []);
+
+  useEffect(() => {
+    socket.connect();
+
+    socket.on("activeSessions", (count: number) => {
+      setActiveSessions(count);
+    });
+
+    return () => {
+      socket.off("activeSessions");
+      socket.disconnect();
+    };
   }, []);
 
   return (
@@ -56,7 +71,10 @@ const TopMenu = () => {
         </div>
       </div>
 
-      <div className="top-menu__sessions"></div>
+      <div className="top-menu__sessions">
+        <span>Активные сессии:</span>
+        <strong>{activeSessions}</strong>
+      </div>
     </header>
   );
 };
