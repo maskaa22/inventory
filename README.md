@@ -202,19 +202,25 @@ Backend:  http://localhost:5000
 
 The project also supports running the application using Docker Compose.
 
-Configure the required environment variables for Docker, including database credentials and JWT secrets.
+Before starting Docker, create two environment files.
+
+**1. Root `.env` file**
+
+Create `.env` in the project root directory (next to `docker-compose.yml`):
+
+```env
+DB_NAME=inventory
+DB_USER=inventory_user
+DB_PASSWORD=your_database_password
+DB_ROOT_PASSWORD=your_root_password
+DB_HOST=db
+DB_PORT=3306
 
 From the project root directory, run:
 
 ```bash
 docker compose up --build
 ```
-
-Docker Compose starts the following services:
-
-- MySQL database
-- Backend API
-- Frontend served through Nginx
 
 Open the application:
 
