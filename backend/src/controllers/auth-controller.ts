@@ -15,14 +15,14 @@ import type { TokenPair } from "../types/token.js";
 const setAuthCookies = (res: Response, tokens: TokenPair) => {
   res.cookie("accessToken", tokens.accessToken, {
     httpOnly: true,
-    secure: false,
+    secure: process.env.NODE_ENV === "production",
     sameSite: "lax",
     maxAge: 15 * 60 * 1000,
   });
 
   res.cookie("refreshToken", tokens.refreshToken, {
     httpOnly: true,
-    secure: false,
+    secure: process.env.NODE_ENV === "production",
     sameSite: "lax",
     maxAge: 7 * 24 * 60 * 60 * 1000,
   });
@@ -119,13 +119,13 @@ export const logout = async (
 
     res.clearCookie("accessToken", {
       httpOnly: true,
-      secure: false,
+      secure: process.env.NODE_ENV === "production",
       sameSite: "lax",
     });
 
     res.clearCookie("refreshToken", {
       httpOnly: true,
-      secure: false,
+      secure: process.env.NODE_ENV === "production",
       sameSite: "lax",
     });
 
