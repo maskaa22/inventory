@@ -3,7 +3,7 @@ import { handleSessionExpired } from "./auth-session";
 import { excludedUrls } from "../constants";
 
 export const apiConfig: CreateAxiosDefaults = {
-  baseURL: "/",
+  baseURL: import.meta.env.VITE_API_URL || "/",
   withCredentials: true,
   headers: {
     "Content-Type": "application/json",

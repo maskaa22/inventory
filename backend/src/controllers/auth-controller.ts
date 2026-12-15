@@ -12,18 +12,20 @@ import {
 import type { User } from "../types/user.js";
 import type { TokenPair } from "../types/token.js";
 
+const isProduction = process.env.NODE_ENV === "production";
+
 const setAuthCookies = (res: Response, tokens: TokenPair) => {
   res.cookie("accessToken", tokens.accessToken, {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
-    sameSite: "lax",
+    sameSite: (isProduction ? "none" : "lax") as "none" | "lax",
     maxAge: 15 * 60 * 1000,
   });
 
   res.cookie("refreshToken", tokens.refreshToken, {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
-    sameSite: "lax",
+    sameSite: (isProduction ? "none" : "lax") as "none" | "lax",
     maxAge: 7 * 24 * 60 * 60 * 1000,
   });
 };
@@ -120,13 +122,13 @@ export const logout = async (
     res.clearCookie("accessToken", {
       httpOnly: true,
       secure: process.env.NODE_ENV === "production",
-      sameSite: "lax",
+      sameSite: (isProduction ? "none" : "lax") as "none" | "lax",
     });
 
     res.clearCookie("refreshToken", {
       httpOnly: true,
       secure: process.env.NODE_ENV === "production",
-      sameSite: "lax",
+      sameSite: (isProduction ? "none" : "lax") as "none" | "lax",
     });
 
     return res.status(200).json({
