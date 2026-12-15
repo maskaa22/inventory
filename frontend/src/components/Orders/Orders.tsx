@@ -1,27 +1,17 @@
-import { useDispatch, useSelector } from "react-redux";
+import { useSelector } from "react-redux";
 import "./Orders.css";
 import Order from "../Order/Order";
-import type { AppDispatch, RootState } from "../../redux/store";
-import { useEffect } from "react";
-import { fetchOrders } from "../../redux/orders/operations";
+import type { RootState } from "../../redux/store";
+
 import { useParams } from "react-router-dom";
 import OrderDetails from "../OrderDetails/OrderDetails";
 
 const Orders = () => {
   const orders = useSelector((state: RootState) => state.orders.items);
 
-  const dispatch = useDispatch<AppDispatch>();
   const { orderId } = useParams();
 
-  const { isLoaded } = useSelector((state: RootState) => state.orders);
-
   const selectedOrder = orders.find((order) => order.id === Number(orderId));
-
-  useEffect(() => {
-    if (!isLoaded) {
-      dispatch(fetchOrders());
-    }
-  }, [dispatch, isLoaded]);
 
   return (
     <section className="orders container">
