@@ -68,7 +68,7 @@ const LoginPage = () => {
           </div>
         )}
 
-        <form onSubmit={handleSubmit}>
+        <form onSubmit={handleSubmit} noValidate>
           <div className="mb-3">
             <label htmlFor="email" className="form-label">
               Почта
@@ -85,6 +85,9 @@ const LoginPage = () => {
               placeholder="Введите почту"
               required
             />
+            {touched.email && errors.email && (
+              <div className="invalid-feedback">{errors.email}</div>
+            )}
           </div>
 
           <div className="mb-3">
@@ -103,6 +106,9 @@ const LoginPage = () => {
               placeholder="Введите пароль"
               required
             />
+            {touched.password && errors.password && (
+              <div className="invalid-feedback">{errors.password}</div>
+            )}
           </div>
 
           <button

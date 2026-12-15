@@ -7,23 +7,23 @@ import type {
 
 const validateEmail = (email: string): string | undefined => {
   if (!email.trim()) {
-    return "Email is required";
+    return "Необходимо указать адрес электронной почты";
   }
 
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
   if (!emailRegex.test(email.trim())) {
-    return "Enter a valid email address";
+    return "Введите корректный адрес электронной почты";
   }
 };
 
 const validatePassword = (password: string): string | undefined => {
   if (!password.trim()) {
-    return "Password is required";
+    return "Требуется пароль";
   }
 
   if (password.length < 4) {
-    return "Password must contain at least 6 characters";
+    return "Не менее 4 символов";
   }
 };
 
@@ -45,9 +45,9 @@ export const validateRegister = (
   const errors: RegisterErrors = {};
 
   if (!values.name.trim()) {
-    errors.name = "Name is required";
+    errors.name = "Необходимо указать имя";
   } else if (values.name.trim().length < 2) {
-    errors.name = "Name must contain at least 2 characters";
+    errors.name = "Не менее 2 символов";
   }
 
   const emailError = validateEmail(values.email);

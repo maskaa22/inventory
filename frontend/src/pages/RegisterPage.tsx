@@ -4,6 +4,8 @@ import type { AppDispatch, RootState } from "../redux/store";
 import { register } from "../redux/auth/operations";
 import { useNavigate } from "react-router-dom";
 import "./Styles.css";
+import type { RegisterErrors } from "../types/auth";
+import { validateRegister } from "../utils/validation";
 
 const RegisterPage = () => {
   const dispatch = useDispatch<AppDispatch>();
@@ -14,8 +16,22 @@ const RegisterPage = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
+  const [errors, setErrors] = useState<RegisterErrors>({});
+  const [touched, setTouched] = useState<
+    Partial<Record<keyof RegisterErrors, boolean>>
+  >({});
+
   const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
+
+    const validationErrors = validateRegister({ name, email, password });
+
+    setErrors(validationErrors);
+    setTouched({ name: true, email: true, password: true });
+
+    if (Object.keys(validationErrors).length > 0) {
+      return;
+    }
 
     try {
       await dispatch(register({ name, email, password })).unwrap();
@@ -24,6 +40,16 @@ const RegisterPage = () => {
       console.error("Registration failed:", error);
     }
   };
+
+  const handleBlur = (field: keyof RegisterErrors) => {
+    setTouched((prev) => ({ ...prev, [field]: true }));
+
+    const validationErrors = validateRegister({ name, email, password });
+    setErrors(validationErrors);
+  };
+
+  const hasErrors =
+    Object.keys(validateRegister({ name, email, password })).length > 0;
 
   return (
     <main className="container d-flex justify-content-center align-items-center min-vh-100">
@@ -45,7 +71,7 @@ const RegisterPage = () => {
           </div>
         )}
 
-        <form onSubmit={handleSubmit}>
+        <form onSubmit={handleSubmit} noValidate>
           <div className="mb-3">
             <label htmlFor="name" className="form-label">
               Имя
@@ -53,11 +79,15 @@ const RegisterPage = () => {
             <input
               id="name"
               type="text"
-              className="form-control"
+              className={`form-control ${touched.name && errors.name ? "is-invalid" : ""}`}
               value={name}
               onChange={(e) => setName(e.target.value)}
+              onBlur={() => handleBlur("name")}
               required
             />
+            {touched.name && errors.name && (
+              <div className="invalid-feedback">{errors.name}</div>
+            )}
           </div>
 
           <div className="mb-3">
@@ -67,11 +97,15 @@ const RegisterPage = () => {
             <input
               id="email"
               type="email"
-              className="form-control"
+              className={`form-control ${touched.email && errors.email ? "is-invalid" : ""}`}
               value={email}
               onChange={(e) => setEmail(e.target.value)}
+              onBlur={() => handleBlur("email")}
               required
             />
+            {touched.email && errors.email && (
+              <div className="invalid-feedback">{errors.email}</div>
+            )}
           </div>
 
           <div className="mb-3">
@@ -84,8 +118,12 @@ const RegisterPage = () => {
               className="form-control"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
+              onBlur={() => handleBlur("password")}
               required
             />
+            {touched.password && errors.password && (
+              <div className="invalid-feedback">{errors.password}</div>
+            )}
           </div>
 
           <button
@@ -96,7 +134,7 @@ const RegisterPage = () => {
               borderColor: "#7cb342",
               color: " #fff ",
             }}
-            disabled={loading}
+            disabled={loading || hasErrors}
           >
             {loading ? "Registering..." : "Зарегистрироваться"}
           </button>
