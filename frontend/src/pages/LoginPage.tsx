@@ -5,6 +5,8 @@ import type { AppDispatch, RootState } from "../redux/store";
 import { login } from "../redux/auth/operations";
 import { useNavigate } from "react-router-dom";
 import "./Styles.css";
+import type { LoginErrors } from "../types/auth";
+import { validateLogin } from "../utils/validation";
 
 const LoginPage = () => {
   const [email, setEmail] = useState("");
@@ -15,13 +17,35 @@ const LoginPage = () => {
 
   const { loading, error } = useSelector((state: RootState) => state.auth);
 
+  const [errors, setErrors] = useState<LoginErrors>({});
+  const [touched, setTouched] = useState<
+    Partial<Record<keyof LoginErrors, boolean>>
+  >({});
+
+  const handleBlur = (field: keyof LoginErrors) => {
+    setTouched((prev) => ({ ...prev, [field]: true }));
+
+    const validationErrors = validateLogin({ email, password });
+    setErrors(validationErrors);
+  };
+
   const handleSubmit = (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
+
+    const validationErrors = validateLogin({ email, password });
+    setErrors(validationErrors);
+    setTouched({ email: true, password: true });
+
+    if (Object.keys(validationErrors).length > 0) {
+      return;
+    }
 
     dispatch(login({ email, password }))
       .unwrap()
       .then(() => navigate("/orders"));
   };
+
+  const hasErrors = Object.keys(validateLogin({ email, password })).length > 0;
 
   return (
     <main className="container d-flex justify-content-center align-items-center min-vh-100">
@@ -52,10 +76,13 @@ const LoginPage = () => {
             <input
               id="email"
               type="email"
-              className="form-control"
+              className={`form-control ${
+                touched.email && errors.email ? "is-invalid" : ""
+              }`}
               value={email}
               onChange={(event) => setEmail(event.target.value)}
-              placeholder="Enter your email"
+              onBlur={() => handleBlur("email")}
+              placeholder="Введите почту"
               required
             />
           </div>
@@ -67,10 +94,13 @@ const LoginPage = () => {
             <input
               id="password"
               type="password"
-              className="form-control"
+              className={`form-control ${
+                touched.password && errors.password ? "is-invalid" : ""
+              }`}
               value={password}
               onChange={(event) => setPassword(event.target.value)}
-              placeholder="Enter your password"
+              onBlur={() => handleBlur("password")}
+              placeholder="Введите пароль"
               required
             />
           </div>
@@ -83,7 +113,7 @@ const LoginPage = () => {
               borderColor: "#7cb342",
               color: " #fff ",
             }}
-            disabled={loading}
+            disabled={loading || hasErrors}
           >
             {loading ? "Logging in..." : "Ввойти"}
           </button>
