@@ -4,6 +4,7 @@ import type { AppDispatch, RootState } from "../redux/store";
 import { useEffect } from "react";
 import { getMe } from "../redux/auth/operations";
 import { fetchOrders } from "../redux/orders/operations";
+import Loader from "./Loader/Loader";
 
 const PrivateRoute = () => {
   const dispatch = useDispatch<AppDispatch>();
@@ -24,7 +25,7 @@ const PrivateRoute = () => {
   );
 
   if (isAuthChecking) {
-    return <div>Loading...</div>;
+    return <div><Loader /></div>;
   }
 
   if (!user) return <Navigate to="/login" replace />;
