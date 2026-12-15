@@ -2,12 +2,24 @@ import { useDispatch, useSelector } from "react-redux";
 import "./Styles.css";
 import type { AppDispatch, RootState } from "../redux/store";
 import { useNavigate } from "react-router-dom";
-import { clearAuth } from "../redux/auth/slice";
 import { logout } from "../redux/auth/operations";
+import { useState } from "react";
+import { EN, RU } from "../constants";
 
 const SettingsPage = () => {
   const dispatch = useDispatch<AppDispatch>();
   const navigate = useNavigate();
+
+  const [language, setLanguage] = useState(() => {
+    const savedLanguage = localStorage.getItem("language");
+
+    if (savedLanguage === RU || savedLanguage === EN) {
+      return savedLanguage;
+    }
+
+    localStorage.setItem("language", RU);
+    return RU;
+  });
 
   const { loading } = useSelector((state: RootState) => state.auth);
 
@@ -20,6 +32,15 @@ const SettingsPage = () => {
     }
   };
 
+  const handleLanguageChange = (
+    event: React.ChangeEvent<HTMLSelectElement>,
+  ) => {
+    const newLanguage = event.target.value;
+
+    setLanguage(newLanguage);
+    localStorage.setItem("language", newLanguage);
+  };
+
   return (
     <div className="container">
       <h1 className="settings-card__title">Settings</h1>
@@ -28,9 +49,13 @@ const SettingsPage = () => {
         <div className="card shadow-sm p-4 w-50">
           <h2 className="h5 mb-3 ">Язык</h2>
 
-          <select className="form-select" defaultValue="en">
-            <option value="en">English</option>
-            <option value="ru">Русский</option>
+          <select
+            className="form-select"
+            value={language}
+            onChange={handleLanguageChange}
+          >
+            <option value={RU}>Русский</option>
+            <option value={EN}>English</option>
           </select>
         </div>
 
@@ -44,7 +69,7 @@ const SettingsPage = () => {
             onClick={handleLogout}
             disabled={loading}
           >
-            {loading ? "Logging out..." : "Log out"}
+            Выход
           </button>
         </div>
       </div>

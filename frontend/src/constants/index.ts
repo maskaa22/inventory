@@ -28,3 +28,7 @@ export const excludedUrls = [
   "/api/auth/refresh",
   "/api/auth/me",
 ];
+
+
+export const RU = "ru";
+export const EN = "en";
