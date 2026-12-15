@@ -72,3 +72,23 @@ export const getOrderProducts = async (
     next(error);
   }
 };
+
+export const deleteOrder = async (
+  req: Request,
+  res: Response,
+  next: NextFunction,
+) => {
+  try {
+    const { orderId } = req.params;
+
+    await pool.query(
+      "DELETE FROM orders WHERE id = ?",
+      [orderId],
+    );
+
+    res.status(204).send();
+  } catch (error) {
+    console.error(error);
+    next(error);
+  }
+};
