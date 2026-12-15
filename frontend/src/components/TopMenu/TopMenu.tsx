@@ -2,10 +2,16 @@ import { useEffect, useState } from "react";
 import "./TopMenu.css";
 import { formatMonth, formatTime } from "../../utils/formatDate";
 import { socket } from "../../services/socket";
+import { useTranslation } from "react-i18next";
+import { RU } from "../../constants";
 
 const TopMenu = () => {
   const [currentDate, setCurrentDate] = useState(new Date());
   const [activeSessions, setActiveSessions] = useState(0);
+
+  const { t, i18n } = useTranslation();
+
+  const locale = i18n.language === RU ? "ru-RU" : "en-US";
 
   useEffect(() => {
     const intervalId = setInterval(() => {
@@ -40,7 +46,7 @@ const TopMenu = () => {
       <div className="top-menu__search">
         <input
           type="search"
-          placeholder="Поиск"
+          placeholder={t("header.search")}
           className="top-menu__search-input"
         />
       </div>
@@ -48,12 +54,8 @@ const TopMenu = () => {
       <div className="top-menu__date">
         <span className="top-menu__today">
           {currentDate
-            .toLocaleDateString("ru-RU", { weekday: "long" })
-            .charAt(0)
-            .toUpperCase() +
-            currentDate
-              .toLocaleDateString("ru-RU", { weekday: "long" })
-              .slice(1)}
+            .toLocaleDateString(locale, { weekday: "long" })
+            .replace(/^./, (letter) => letter.toUpperCase())}
         </span>
 
         <div className="top-menu__date-info d-flex align-items-center gap-3">
@@ -72,7 +74,7 @@ const TopMenu = () => {
       </div>
 
       <div className="top-menu__sessions">
-        <span>Активные сессии:</span>
+        <span>{t("header.activeSessions")}</span>
         <strong>{activeSessions}</strong>
       </div>
     </header>

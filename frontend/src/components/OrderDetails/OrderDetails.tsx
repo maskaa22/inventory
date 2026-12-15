@@ -6,11 +6,14 @@ import type { AppDispatch, RootState } from "../../redux/store";
 import { useEffect } from "react";
 import { fetchOrderProducts } from "../../redux/orders/operations";
 import Product from "../Product/Product";
+import { useTranslation } from "react-i18next";
 
 const OrderDetails = ({ order }: OrderDetailsProps) => {
   const navigate = useNavigate();
 
   const dispatch = useDispatch<AppDispatch>();
+
+  const { t } = useTranslation();
 
   const orderProducts = useSelector(
     (state: RootState) => state.orders.orderProducts[order.id],
@@ -44,7 +47,7 @@ const OrderDetails = ({ order }: OrderDetailsProps) => {
 
         <button className="d-flex align-items-center gap-1 order-details__add-btn">
           <span>+</span>
-          Добавить продукт
+          {t("orderDetails.title")}
         </button>
       </div>
 

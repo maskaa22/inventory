@@ -8,6 +8,7 @@ import { useDispatch } from "react-redux";
 import type { AppDispatch } from "../../redux/store";
 import { useState } from "react";
 import { deleteOrder } from "../../redux/orders/operations";
+import { useTranslation } from "react-i18next";
 
 const Order = ({
   id,
@@ -20,6 +21,8 @@ const Order = ({
   const navigate = useNavigate();
   const { orderId } = useParams();
   const isSelected = Number(orderId) === id;
+
+    const { t } = useTranslation();
 
   const dispatch = useDispatch<AppDispatch>();
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
@@ -37,7 +40,7 @@ const Order = ({
           </span>
           <div>
             <p className="order__products-count">{productsCount}</p>
-            <p className="order__products-text">Продукта</p>
+            <p className="order__products-text">{t("orderLanguage.title")}</p>
           </div>
         </div>
 

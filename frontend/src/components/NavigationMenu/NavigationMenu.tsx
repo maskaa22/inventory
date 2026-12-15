@@ -1,8 +1,11 @@
 import { NavLink } from "react-router-dom";
 import { ORDERS, PRODUCTS } from "../../constants";
 import "./NavigationMenu.css";
+import { useTranslation } from "react-i18next";
 
 const NavigationMenu = () => {
+  const { t } = useTranslation();
+
   return (
     <nav className="navigation-menu">
       <NavLink
@@ -13,7 +16,7 @@ const NavigationMenu = () => {
             : "navigation-menu__link"
         }
       >
-        Приход
+        {t("menu.orders")}
       </NavLink>
 
       <NavLink
@@ -24,7 +27,7 @@ const NavigationMenu = () => {
             : "navigation-menu__link"
         }
       >
-        Группы
+        {t("menu.groups")}
       </NavLink>
       <NavLink
         to={`/${PRODUCTS}`}
@@ -34,7 +37,7 @@ const NavigationMenu = () => {
             : "navigation-menu__link"
         }
       >
-        Продукти
+        {t("menu.products")}
       </NavLink>
 
       <NavLink
@@ -45,7 +48,7 @@ const NavigationMenu = () => {
             : "navigation-menu__link"
         }
       >
-        Пользователи
+        {t("menu.users")}
       </NavLink>
       <NavLink
         to="/settings"
@@ -55,7 +58,7 @@ const NavigationMenu = () => {
             : "navigation-menu__link"
         }
       >
-        Настройки
+        {t("menu.settings")}
       </NavLink>
     </nav>
   );

@@ -5,10 +5,12 @@ import { useNavigate } from "react-router-dom";
 import { logout } from "../redux/auth/operations";
 import { useState } from "react";
 import { EN, RU } from "../constants";
+import { useTranslation } from "react-i18next";
 
 const SettingsPage = () => {
   const dispatch = useDispatch<AppDispatch>();
   const navigate = useNavigate();
+  const { i18n, t } = useTranslation();
 
   const [language, setLanguage] = useState(() => {
     const savedLanguage = localStorage.getItem("language");
@@ -39,15 +41,16 @@ const SettingsPage = () => {
 
     setLanguage(newLanguage);
     localStorage.setItem("language", newLanguage);
+    i18n.changeLanguage(newLanguage);
   };
 
   return (
     <div className="container">
-      <h1 className="settings-card__title">Settings</h1>
+      <h1 className="settings-card__title">{t("settings.title")}</h1>
 
       <div className="d-flex align-items-center justify-content-between gap-3">
         <div className="card shadow-sm p-4 w-50">
-          <h2 className="h5 mb-3 ">Язык</h2>
+          <h2 className="h5 mb-3 ">{t("settings.language")}</h2>
 
           <select
             className="form-select"
@@ -60,7 +63,7 @@ const SettingsPage = () => {
         </div>
 
         <div className="card shadow-sm p-4 w-50">
-          <h2 className="h5 mb-3">Аккаунт</h2>
+          <h2 className="h5 mb-3">{t("settings.account")}</h2>
 
           <button
             type="button"
@@ -69,7 +72,7 @@ const SettingsPage = () => {
             onClick={handleLogout}
             disabled={loading}
           >
-            Выход
+            {t("settings.logout")}
           </button>
         </div>
       </div>

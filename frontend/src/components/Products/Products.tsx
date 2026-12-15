@@ -6,12 +6,15 @@ import { useEffect, useState } from "react";
 import type { AppDispatch, RootState } from "../../redux/store";
 import { fetchProducts } from "../../redux/products/operations";
 import Loader from "../Loader/Loader";
+import { useTranslation } from "react-i18next";
 
 const Products = () => {
   const products = useSelector(selectProducts);
 
   const [selectedType, setSelectedType] = useState("");
   const dispatch = useDispatch<AppDispatch>();
+
+  const { t } = useTranslation();
 
   const { isLoaded, loadedType, loading } = useSelector(
     (state: RootState) => state.products,
@@ -27,7 +30,7 @@ const Products = () => {
     <section className="products container">
       <div className="products__header d-flex align-items-start gap-3">
         <div className="products__header-title d-flex align-items-center">
-          <h2 className="products__title">Продукты / </h2>
+          <h2 className="products__title">{t("productsLanguage.title")} / </h2>
           <span className="products__count">{products.length}</span>
         </div>
 
